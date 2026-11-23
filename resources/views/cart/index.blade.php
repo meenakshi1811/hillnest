@@ -176,11 +176,11 @@
 
                 <ul class="cart-summary__trust">
                     <li>
-                        <span aria-hidden="true">🌿</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4-3 7-7 7-12a7 7 0 0 0-14 0c0 5 3 9 7 12z"/><path d="M12 22V9"/><path d="M12 14l-3-3M12 12l3-3"/></svg>
                         Pure A2 Bilona
                     </li>
                     <li>
-                        <span aria-hidden="true">🏔</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 20 6-11 4 6 3-4 5 9z"/><path d="m8 11 1-2 1.5 2.3"/></svg>
                         From Upper Shimla
                     </li>
                 </ul>
@@ -206,8 +206,52 @@
         @endif
     </div>
 </section>
+
+@if($items->count())
+{{-- Phone only: total and checkout stay in reach while the list scrolls. --}}
+<div class="cart-sticky" data-cart-sticky>
+    <div class="cart-sticky__info">
+        <span class="cart-sticky__label">Total</span>
+        <strong class="cart-sticky__total" data-cart-sticky-total>₹{{ number_format($total, 0) }}</strong>
+    </div>
+    <a href="{{ auth()->check() ? route('checkout.index') : route('login') }}" class="cart-sticky__btn">
+        {{ auth()->check() ? 'Checkout' : 'Log in to Checkout' }}
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </a>
+</div>
+@endif
 @endsection
 
 @push('scripts')
 <script src="{{ asset('js/checkout-coupon.js') }}?v={{ filemtime(public_path('js/checkout-coupon.js')) }}"></script>
+<script>
+  (function () {
+    var bar = document.querySelector('[data-cart-sticky]');
+    if (!bar) return;
+    var source = document.querySelector('[data-cart-total]');
+    var target = bar.querySelector('[data-cart-sticky-total]');
+    var checkout = document.querySelector('.cart-summary__checkout');
+
+    // Mirror the summary total, which cart.js and the coupon box update in place.
+    if (source && target) {
+      new MutationObserver(function () { target.textContent = source.textContent.trim(); })
+        .observe(source, { childList: true, characterData: true, subtree: true });
+    }
+
+    // Hide the bar while the real checkout button is on screen, and when the cart empties.
+    var onScreen = false;
+    function sync() {
+      var empty = !document.querySelector('[data-cart-line]');
+      var show = !onScreen && !empty;
+      bar.classList.toggle('is-visible', show);
+      document.body.classList.toggle('has-cart-sticky', show);
+    }
+    if (checkout && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) { onScreen = entries[0].isIntersecting; sync(); }).observe(checkout);
+    }
+    var items = document.querySelector('.cart-page-items');
+    if (items) new MutationObserver(sync).observe(items, { childList: true });
+    sync();
+  })();
+</script>
 @endpush
