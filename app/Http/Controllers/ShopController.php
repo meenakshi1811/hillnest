@@ -42,6 +42,16 @@ class ShopController extends Controller
             ->limit(12)
             ->get();
 
+        // Counted from real approved reviews, never from the stored reviews_count
+        // column, so Google is only ever told about reviews that exist.
+        $stats = $product->reviews()->approved()
+            ->selectRaw('COUNT(*) as total, AVG(rating) as average')
+            ->first();
+        $ratingStats = [
+            'count' => (int) ($stats->total ?? 0),
+            'average' => round((float) ($stats->average ?? 0), 1),
+        ];
+
         $metaEventId = $meta->newEventId();
         $meta->send('ViewContent', $metaEventId, [
             'content_type' => 'product',
@@ -51,6 +61,6 @@ class ShopController extends Controller
             'currency' => 'INR',
         ]);
 
-        return view('shop.show', compact('product', 'related', 'reviews', 'metaEventId'));
+        return view('shop.show', compact('product', 'related', 'reviews', 'ratingStats', 'metaEventId'));
     }
 }

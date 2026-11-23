@@ -31,11 +31,13 @@
         ],
     ];
 
-    if ($product->reviews_count > 0) {
+    if ($ratingStats['count'] > 0) {
         $productLd['aggregateRating'] = [
             '@type' => 'AggregateRating',
-            'ratingValue' => $product->displayRating(),
-            'reviewCount' => $product->reviews_count,
+            'ratingValue' => $ratingStats['average'],
+            'reviewCount' => $ratingStats['count'],
+            'bestRating' => 5,
+            'worstRating' => 1,
         ];
     }
 
@@ -292,7 +294,7 @@
             <div class="product-detail-reviews-section__head">
                 <p class="product-detail-panel__eyebrow">Customer voices</p>
                 <h2>What families are saying</h2>
-                <x-star-rating :rating="$product->displayRating()" :count="$product->reviews_count" show-value />
+                <x-star-rating :rating="$ratingStats['average']" :count="$ratingStats['count']" show-value />
             </div>
 
             <div class="product-reviews-grid">
