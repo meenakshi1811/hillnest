@@ -21,7 +21,7 @@
                 <h2>2. Information We Collect</h2>
                 <p>We may collect the following types of information:</p>
                 <ul>
-                    <li><strong>Account information:</strong> name, email address, and password when you register.</li>
+                    <li><strong>Account information:</strong> your email address when you create an account, and any name, phone number or password you choose to add.</li>
                     <li><strong>Order and delivery information:</strong> shipping address, phone number, order details, and any notes you provide at checkout.</li>
                     <li><strong>Payment information:</strong> payments are processed securely by Razorpay. We do not store your full card, UPI, or bank account details on our servers.</li>
                     <li><strong>Communications:</strong> messages you send us by email or through contact forms.</li>

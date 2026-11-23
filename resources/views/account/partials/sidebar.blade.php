@@ -4,10 +4,10 @@
 
 <aside class="account-sidebar" aria-label="Account menu">
     <div class="account-user-card">
-        <div class="account-user-card__avatar" aria-hidden="true">{{ strtoupper(substr($user->name, 0, 1)) }}</div>
+        <div class="account-user-card__avatar" aria-hidden="true">{{ strtoupper(substr($user->displayName(), 0, 1)) }}</div>
         <div>
             <p class="account-user-card__welcome">Welcome back</p>
-            <h2>{{ $user->name }}</h2>
+            <h2>{{ $user->displayName() }}</h2>
             <p class="account-user-card__email">{{ $user->loginIdentifier() }}</p>
         </div>
     </div>

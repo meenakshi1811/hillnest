@@ -3,7 +3,7 @@
 @section('content')
     @include('emails.partials.eyebrow', ['label' => 'Welcome aboard'])
 
-    @include('emails.partials.heading', ['text' => 'Welcome to Hillnest, '.e($user->name).'!'])
+    @include('emails.partials.heading', ['text' => 'Welcome to Hillnest, '.e($user->displayName()).'!'])
 
     @include('emails.partials.lede', ['text' => 'Your account is ready. You can now track orders, save your details for faster checkout, and reorder your favourite pure bilona ghee anytime.'])
 

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Register — HillNest')
+@section('title', $loginMode ? 'Log in with a code — HillNest' : 'Create account — HillNest')
 @section('robots', 'noindex')
 
 @section('content')
@@ -28,64 +28,103 @@
             </aside>
 
             <div class="auth-panel">
-                <div class="auth-panel__header">
-                    <p class="auth-eyebrow">Create account</p>
-                    <h1 id="register-title">Join Hillnest</h1>
-                    <p>Set up your account to track shipments, save contact details, and reorder your favourites without starting over.</p>
+                @php
+                    $onCodeStep = (bool) $pending;
+                    $codeError = $errors->first('code') ?: ($onCodeStep ? $errors->first('email') : null);
+                    $resendIn = $pending['resend_in'] ?? 0;
+                @endphp
+
+                {{-- Step 1: email --}}
+                <div class="otp-step" data-otp-step="email" @if($onCodeStep) hidden @endif>
+                    <div class="auth-panel__header">
+                        <p class="auth-eyebrow">{{ $loginMode ? 'Sign in with a code' : 'Create account' }}</p>
+                        <h1 id="register-title">{{ $loginMode ? 'Log in with your email' : 'Join Hillnest' }}</h1>
+                        <p>Just your email. We’ll send you a 6-digit code, so there’s no password to remember.</p>
+                    </div>
+
+                    @include('auth.partials.google-button')
+                    <div class="auth-divider" role="separator"><span>or</span></div>
+
+                    <form method="POST" action="{{ route('register.otp.send') }}" class="auth-form" data-otp-email-form novalidate>
+                        @csrf
+                        <div class="auth-field">
+                            <label for="email">Email address</label>
+                            <div @class(['auth-input-wrap', 'is-invalid' => !$onCodeStep && $errors->has('email')])>
+                                <svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="m22 6-10 7L2 6"/></svg>
+                                <input id="email" type="email" name="email" value="{{ old('email', $pending['email'] ?? '') }}" required autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="you@example.com" @unless($onCodeStep) autofocus @endunless>
+                            </div>
+                            <p class="auth-error" data-field-error="email" role="alert" @if($onCodeStep || !$errors->has('email')) hidden @endif>{{ $onCodeStep ? '' : $errors->first('email') }}</p>
+                        </div>
+
+                        <button type="submit" class="auth-submit auth-submit--gold" data-otp-email-submit>
+                            <span class="auth-submit__loader" hidden aria-hidden="true"></span>
+                            <span class="auth-submit__text">Send code</span>
+                            <svg class="auth-submit__icon" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                        </button>
+
+                        <p class="otp-fineprint">New here? Your account is created as soon as you verify. Already a customer? The same code signs you in.</p>
+                    </form>
+
+                    <div class="auth-switch">
+                        @if($loginMode)
+                            <span>Prefer your password?</span>
+                            <a href="{{ route('login') }}">Log in with password</a>
+                        @else
+                            <span>Already have an account?</span>
+                            <a href="{{ route('login') }}">Log in</a>
+                        @endif
+                    </div>
                 </div>
 
-                @include('auth.partials.google-button')
-                <div class="auth-divider" role="separator"><span>or</span></div>
-
-                <form method="POST" action="{{ route('register') }}" class="auth-form auth-form--register" data-register-form novalidate>
-                    @csrf
-
-                    <div class="auth-field auth-field--full">
-                        <label for="name">Full name</label>
-                        <div class="auth-input-wrap">
-                            <svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                            <input id="name" type="text" name="name" value="{{ old('name') }}" required autocomplete="name" placeholder="Your full name" @class(['is-invalid' => $errors->has('name')])>
-                        </div>
-                        <p class="auth-error" data-field-error="name" @if(!$errors->has('name')) hidden @endif>{{ $errors->first('name') }}</p>
+                {{-- Step 2: code --}}
+                <div class="otp-step" data-otp-step="code" @unless($onCodeStep) hidden @endunless>
+                    <div class="auth-panel__header otp-head">
+                        <span class="otp-mail-icon" aria-hidden="true">
+                            <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                        </span>
+                        <p class="auth-eyebrow">Check your inbox</p>
+                        <h2 class="otp-title">Enter your code</h2>
+                        <p>We sent a 6-digit code to<br><strong class="otp-email" data-otp-email>{{ $pending['email'] ?? '' }}</strong></p>
+                        <form method="POST" action="{{ route('register.otp.reset') }}" class="otp-change" data-otp-change-form>
+                            @csrf
+                            <button type="submit" class="otp-link">
+                                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+                                Change email
+                            </button>
+                        </form>
                     </div>
 
-                    <div class="auth-field auth-field--full">
-                        <label for="email">Email address</label>
-                        <div class="auth-input-wrap">
-                            <svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="m22 6-10 7L2 6"/></svg>
-                            <input id="email" type="email" name="email" value="{{ old('email') }}" required autocomplete="email" placeholder="you@example.com" @class(['is-invalid' => $errors->has('email')])>
-                        </div>
-                        <p class="auth-error" data-field-error="email" @if(!$errors->has('email')) hidden @endif>{{ $errors->first('email') }}</p>
-                    </div>
+                    <form method="POST" action="{{ route('register.otp.verify') }}" class="auth-form otp-form" data-otp-code-form novalidate>
+                        @csrf
+                        <fieldset @class(['otp-boxes', 'is-invalid' => (bool) $codeError]) data-otp-boxes>
+                            <legend class="otp-sr">6-digit code</legend>
+                            @for($i = 0; $i < 6; $i++)
+                                <input type="text" inputmode="numeric" maxlength="{{ $i === 0 ? 6 : 1 }}"
+                                       class="otp-box" data-otp-digit aria-label="Digit {{ $i + 1 }}"
+                                       autocomplete="{{ $i === 0 ? 'one-time-code' : 'off' }}">
+                            @endfor
+                        </fieldset>
+                        <input type="hidden" name="code" data-otp-code>
+                        <p class="auth-error otp-error" data-field-error="code" role="alert" @unless($codeError) hidden @endunless>{{ $codeError }}</p>
 
-                    <div class="auth-field">
-                        <label for="password">Password</label>
-                        <div class="auth-input-wrap">
-                            <svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-                            <input id="password" type="password" name="password" required autocomplete="new-password" placeholder="Create a password" @class(['is-invalid' => $errors->has('password')])>
-                        </div>
-                        <p class="auth-error" data-field-error="password" @if(!$errors->has('password')) hidden @endif>{{ $errors->first('password') }}</p>
-                    </div>
+                        <button type="submit" class="auth-submit auth-submit--gold" data-otp-code-submit>
+                            <span class="auth-submit__loader" hidden aria-hidden="true"></span>
+                            <span class="auth-submit__text">Verify &amp; continue</span>
+                            <svg class="auth-submit__icon" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                        </button>
+                    </form>
 
-                    <div class="auth-field">
-                        <label for="password_confirmation">Confirm password</label>
-                        <div class="auth-input-wrap">
-                            <svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="m20 6-11 11-5-5"/><path d="M21 12a9 9 0 1 1-5.25-8.18"/></svg>
-                            <input id="password_confirmation" type="password" name="password_confirmation" required autocomplete="new-password" placeholder="Repeat your password" @class(['is-invalid' => $errors->has('password_confirmation')])>
-                        </div>
-                        <p class="auth-error" data-field-error="password_confirmation" @if(!$errors->has('password_confirmation')) hidden @endif>{{ $errors->first('password_confirmation') }}</p>
-                    </div>
-
-                    <button type="submit" class="auth-submit auth-submit--gold auth-field--full" data-register-submit>
-                        <span class="auth-submit__loader" hidden aria-hidden="true"></span>
-                        <span class="auth-submit__text">Create account</span>
-                        <svg class="auth-submit__icon" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                    </button>
-                </form>
-
-                <div class="auth-switch">
-                    <span>Already have an account?</span>
-                    <a href="{{ route('login') }}">Log in</a>
+                    <form method="POST" action="{{ route('register.otp.send') }}" class="otp-resend" data-otp-resend-form>
+                        @csrf
+                        <span class="otp-resend__wait" data-otp-wait @if($resendIn <= 0) hidden @endif>
+                            Didn’t get it? Resend in <strong data-otp-countdown>{{ sprintf('%d:%02d', intdiv($resendIn, 60), $resendIn % 60) }}</strong>
+                        </span>
+                        <span class="otp-resend__ready" data-otp-ready @if($resendIn > 0) hidden @endif>
+                            Didn’t get it?
+                            <button type="submit" class="otp-link" data-otp-resend>Resend code</button>
+                        </span>
+                    </form>
+                    <p class="otp-fineprint otp-fineprint--center">The code is valid for 10 minutes. Can’t find it? Check your spam or promotions folder.</p>
                 </div>
             </div>
         </div>
@@ -94,5 +133,6 @@
 @endsection
 
 @push('scripts')
-<script src="{{ asset('js/auth.js') }}"></script>
+<script>window.hillnestOtp = @json(['resendIn' => $pending['resend_in'] ?? 0]);</script>
+<script src="{{ asset('js/otp-auth.js') }}?v={{ filemtime(public_path('js/otp-auth.js')) }}"></script>
 @endpush

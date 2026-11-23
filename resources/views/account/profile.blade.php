@@ -49,7 +49,7 @@
                             <label for="profile-name">Full name</label>
                             <div class="account-field__wrap">
                                 <svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                                <input id="profile-name" type="text" name="name" value="{{ old('name', $user->name) }}" required autocomplete="name" placeholder="Your full name" @class(['is-invalid' => $errors->has('name')])>
+                                <input id="profile-name" type="text" name="name" value="{{ old('name', $user->hasRealName() ? $user->name : '') }}" required autocomplete="name" placeholder="Your full name" @class(['is-invalid' => $errors->has('name')])>
                             </div>
                             <p class="account-field__error" data-field-error="name" @if(!$errors->has('name')) hidden @endif>{{ $errors->first('name') }}</p>
                         </div>

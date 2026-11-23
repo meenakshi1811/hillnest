@@ -182,6 +182,11 @@ class CheckoutController extends Controller
             }
         }
 
+        // Email-code sign-ups have no name yet; keep the one they type for delivery.
+        if (! auth()->user()->hasRealName()) {
+            auth()->user()->update(['name' => trim($data['customer_name'])]);
+        }
+
         try {
             $order = DB::transaction(function () use ($data, $items, $coupon, $subtotal, $shipping, $discount, $total) {
                 $order = Order::create([

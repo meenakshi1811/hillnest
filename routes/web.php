@@ -77,7 +77,10 @@ Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login');
     Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
-    Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:register');
+    Route::get('/login/code', [AuthController::class, 'showRegister'])->name('login.code');
+    Route::post('/register', [AuthController::class, 'sendOtp'])->middleware('throttle:otp-send')->name('register.otp.send');
+    Route::post('/register/verify', [AuthController::class, 'verifyOtp'])->middleware('throttle:otp-verify')->name('register.otp.verify');
+    Route::post('/register/change-email', [AuthController::class, 'resetOtp'])->name('register.otp.reset');
     Route::get('/auth/google', [GoogleAuthController::class, 'redirect'])->name('auth.google');
     Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback'])->name('auth.google.callback');
     Route::get('/forgot-password', [AuthController::class, 'showForgotPassword'])->name('password.request');

@@ -62,7 +62,12 @@ class AppServiceProvider extends ServiceProvider
             Limit::perMinute(20)->by($request->ip()),
         ]);
 
-        RateLimiter::for('register', fn (Request $request) => Limit::perHour(20)->by($request->ip()));
+        RateLimiter::for('otp-send', fn (Request $request) => [
+            Limit::perMinutes(10, 8)->by($request->ip()),
+            Limit::perHour(30)->by($request->ip()),
+        ]);
+
+        RateLimiter::for('otp-verify', fn (Request $request) => Limit::perMinutes(10, 30)->by($request->ip()));
 
         RateLimiter::for('password-reset', fn (Request $request) => Limit::perMinutes(15, 5)->by($request->ip()));
 

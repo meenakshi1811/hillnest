@@ -87,6 +87,14 @@
                     </button>
                 </form>
 
+                @unless($isAdminRedirect)
+                    <div class="auth-divider" role="separator"><span>or</span></div>
+                    <a href="{{ route('login.code') }}" class="auth-code-link">
+                        <svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                        Email me a login code
+                    </a>
+                @endunless
+
                 <div class="auth-switch">
                     <span>New to Hillnest?</span>
                     <a href="{{ route('register') }}">Create an account</a>

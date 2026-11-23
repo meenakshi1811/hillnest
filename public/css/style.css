@@ -11171,3 +11171,172 @@ a.contact-card:hover {
 @media (prefers-reduced-motion: reduce) {
   .cart-sticky { transition: none; }
 }
+
+/* ══════════════════════════════════════════════════════════════════════
+   EMAIL CODE SIGN UP / SIGN IN
+   ══════════════════════════════════════════════════════════════════════ */
+
+.otp-step[hidden] { display: none !important; }
+
+.otp-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.otp-fineprint {
+  margin: 2px 0 0;
+  color: var(--text-light);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.otp-fineprint--center { margin-top: 14px; text-align: center; }
+
+.otp-head { text-align: center; }
+
+.otp-mail-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 14px;
+  border: 1px solid rgba(201,151,58,0.3);
+  border-radius: 50%;
+  background: rgba(201,151,58,0.1);
+  color: var(--gold);
+}
+
+.otp-title {
+  margin: 0;
+  color: var(--forest);
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px, 4vw, 40px);
+  line-height: 1.1;
+}
+
+.otp-email {
+  color: var(--forest);
+  font-weight: 600;
+  word-break: break-all;
+}
+
+.otp-change { margin-top: 6px; }
+
+.otp-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 2px;
+  border: 0;
+  background: none;
+  color: var(--gold);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.otp-link:hover { color: var(--forest); text-decoration: underline; }
+.otp-link:disabled { opacity: 0.6; cursor: wait; text-decoration: none; }
+
+.otp-form { gap: 14px; }
+
+.otp-boxes {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.otp-box {
+  width: 100%;
+  min-width: 0;
+  height: 62px;
+  box-sizing: border-box;
+  border: 1px solid rgba(201,151,58,0.32);
+  border-radius: 14px;
+  background: rgba(255,255,255,0.9);
+  color: var(--forest);
+  font-family: 'Jost', sans-serif;
+  font-size: 26px;
+  font-weight: 600;
+  text-align: center;
+  caret-color: var(--gold);
+  box-shadow: 0 10px 24px rgba(30,59,47,0.05);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.otp-box:focus {
+  outline: 0;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 4px rgba(201,151,58,0.16);
+}
+
+.otp-box.is-filled { border-color: rgba(30,59,47,0.4); background: #fff; }
+
+.otp-boxes.is-invalid .otp-box { border-color: rgba(180,35,24,0.55); background: #fff8f7; }
+.otp-boxes.is-success .otp-box { border-color: #2f7a4f; background: #f2faf5; }
+.otp-boxes.is-shaking { animation: otp-shake 0.35s ease; }
+
+@keyframes otp-shake {
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+.otp-error { margin-top: -4px; text-align: center; }
+
+.otp-resend {
+  margin-top: 18px;
+  color: var(--text-light);
+  font-size: 14px;
+  text-align: center;
+}
+
+.otp-resend__wait strong {
+  color: var(--forest);
+  font-variant-numeric: tabular-nums;
+}
+
+.otp-resend__ready[hidden],
+.otp-resend__wait[hidden] { display: none; }
+
+.auth-code-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 52px;
+  box-sizing: border-box;
+  border: 1px solid rgba(30,59,47,0.18);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--forest);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.auth-code-link:hover { border-color: var(--gold); background: rgba(201,151,58,0.08); }
+.auth-code-link svg { color: var(--gold); }
+
+@media (max-width: 640px) {
+  .otp-boxes { gap: 7px; }
+  .otp-box { height: 54px; border-radius: 12px; font-size: 22px; }
+  .otp-mail-icon { width: 50px; height: 50px; margin-bottom: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .otp-boxes.is-shaking { animation: none; }
+}
+
+.account-user-card h2 { overflow-wrap: anywhere; }

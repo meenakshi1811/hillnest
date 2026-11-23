@@ -54,7 +54,7 @@
                     <div class="checkout-fields">
                         <div class="checkout-field checkout-field--full">
                             <label class="checkout-label" for="customer_name">Full Name *</label>
-                            <input class="checkout-input" type="text" id="customer_name" name="customer_name" value="{{ old('customer_name', $user?->name) }}" required autocomplete="name">
+                            <input class="checkout-input" type="text" id="customer_name" name="customer_name" value="{{ old('customer_name', $user?->hasRealName() ? $user->name : '') }}" required autocomplete="name">
                             @error('customer_name')<p class="checkout-field-error">{{ $message }}</p>@enderror
                         </div>
 

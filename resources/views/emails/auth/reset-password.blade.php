@@ -5,7 +5,7 @@
 
     @include('emails.partials.heading', ['text' => 'Reset your password'])
 
-    @include('emails.partials.lede', ['text' => 'Hi '.e($user->name).', we received a request to reset the password for your Hillnest account. Click the button below to choose a new password.'])
+    @include('emails.partials.lede', ['text' => 'Hi '.e($user->displayName()).', we received a request to reset the password for your Hillnest account. Click the button below to choose a new password.'])
 
     @include('emails.partials.button', [
         'url' => $resetUrl,

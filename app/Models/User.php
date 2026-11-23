@@ -109,11 +109,40 @@ class User extends Authenticatable
     }
 
     /**
+     * Email sign-ups start with their email address as the name until they add one.
+     */
+    public function hasRealName(): bool
+    {
+        $name = trim((string) $this->name);
+
+        return $name !== '' && ! str_contains($name, '@');
+    }
+
+    /**
+     * Name for greetings: the real name, or the part of the email before "@".
+     */
+    public function displayName(): string
+    {
+        if ($this->hasRealName()) {
+            return trim($this->name);
+        }
+
+        $source = (string) ($this->email ?: $this->name);
+
+        return (str_contains($source, '@') ? strstr($source, '@', true) : $source) ?: 'Customer';
+    }
+
+    /**
      * First name plus last-name initial, e.g. "Sudesh S."
      */
     public function publicDisplayName(): string
     {
         $name = trim((string) $this->name);
+
+        // Email sign-ups start with their email as the name; never show the address publicly.
+        if (str_contains($name, '@')) {
+            $name = strstr($name, '@', true);
+        }
 
         if ($name === '') {
             return 'Customer';
