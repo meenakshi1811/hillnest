@@ -177,7 +177,9 @@ class AuthController extends Controller
         $request->session()->regenerate();
 
         $message = $isNew ? 'Welcome to Hillnest! Your account is ready.' : 'Welcome back! You are signed in.';
-        $redirect = $request->session()->pull('url.intended', route('account.orders'));
+        // New accounts go shopping; returning customers land on their orders.
+        // A page they were sent away from (e.g. checkout) still wins.
+        $redirect = $request->session()->pull('url.intended', route($isNew ? 'shop.index' : 'account.orders'));
 
         if ($request->expectsJson()) {
             return response()->json(['success' => true, 'message' => $message, 'redirect' => $redirect]);

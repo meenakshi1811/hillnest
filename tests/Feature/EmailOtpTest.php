@@ -78,7 +78,7 @@ class EmailOtpTest extends TestCase
 
         $this->postJson(route('register.otp.verify'), ['code' => $this->sentCode()])
             ->assertOk()
-            ->assertJson(['success' => true, 'redirect' => route('account.orders')]);
+            ->assertJson(['success' => true, 'redirect' => route('shop.index')]);
 
         $user = User::where('email', self::EMAIL)->firstOrFail();
         $this->assertSame(self::EMAIL, $user->name);
@@ -93,7 +93,9 @@ class EmailOtpTest extends TestCase
         $existing = User::factory()->create(['email' => self::EMAIL, 'name' => 'Asha Rana']);
 
         $this->sendCode();
-        $this->postJson(route('register.otp.verify'), ['code' => $this->sentCode()])->assertOk();
+        $this->postJson(route('register.otp.verify'), ['code' => $this->sentCode()])
+            ->assertOk()
+            ->assertJson(['redirect' => route('account.orders')]);
 
         $this->assertAuthenticatedAs($existing);
         $this->assertSame(1, User::where('email', self::EMAIL)->count());
