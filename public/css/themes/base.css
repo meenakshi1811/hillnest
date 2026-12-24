@@ -235,10 +235,16 @@
   }
 }
 
-/* Phone */
-@media (max-width: 480px) {
-  .theme-promo__text { margin-bottom: 24px; }
+/* Phone: tighter spacing and smaller text */
+@media (max-width: 640px) {
+  .theme-promo { padding-top: 32px; padding-bottom: 40px; }
+  .theme-promo__inner { gap: 24px; }
+  .theme-promo__eyebrow { margin-bottom: 10px; font-size: 10.5px; letter-spacing: 2.4px; }
+  .theme-promo__title { margin-bottom: 10px; font-size: clamp(25px, 7.1vw, 30px); line-height: 1.18; }
+  .theme-promo__text { margin-bottom: 20px; font-size: 16.5px; line-height: 1.5; }
+}
 
+@media (max-width: 480px) {
   .theme-promo__code-row { flex-direction: column; }
 
   .theme-promo__copy { min-height: 48px; }

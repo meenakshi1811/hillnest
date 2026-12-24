@@ -2005,3 +2005,9 @@ body.admin-page button.admin-icon-btn {
   gap: 12px;
   align-items: center;
 }
+
+/* Phones: smaller page titles and less space above them */
+@media (max-width: 639px) {
+  .admin-main { padding-top: 18px; }
+  .admin-page-header__title { font-size: 24px; }
+}
