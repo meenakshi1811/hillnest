@@ -11,9 +11,8 @@ return new class extends Migration
     {
         DB::table('users')->where('phone', '')->update(['phone' => null]);
 
-        DB::statement('ALTER TABLE users MODIFY email VARCHAR(255) NULL');
-
         Schema::table('users', function (Blueprint $table) {
+            $table->string('email')->nullable()->change();
             $table->unique('phone');
         });
     }
@@ -22,8 +21,7 @@ return new class extends Migration
     {
         Schema::table('users', function (Blueprint $table) {
             $table->dropUnique(['phone']);
+            $table->string('email')->nullable(false)->change();
         });
-
-        DB::statement('ALTER TABLE users MODIFY email VARCHAR(255) NOT NULL');
     }
 };

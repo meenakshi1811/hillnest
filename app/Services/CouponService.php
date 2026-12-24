@@ -123,21 +123,33 @@ class CouponService
         session()->forget(self::SESSION_KEY);
     }
 
-    public function markUsed(Coupon $coupon, Order $order): void
+    /** @return bool False when the coupon was already used on a different order. */
+    public function markUsed(Coupon $coupon, Order $order): bool
     {
         if ($coupon->for_all) {
-            $coupon->redemptions()->create([
-                'user_id' => $order->user_id,
-                'order_id' => $order->id,
-                'used_at' => now(),
-            ]);
+            if (! $order->user_id) {
+                return true;
+            }
 
-            return;
+            $redemption = $coupon->redemptions()->firstOrCreate(
+                ['user_id' => $order->user_id],
+                ['order_id' => $order->id, 'used_at' => now()],
+            );
+
+            return (int) $redemption->order_id === (int) $order->id;
+        }
+
+        $coupon = Coupon::query()->lockForUpdate()->findOrFail($coupon->id);
+
+        if ($coupon->isUsed()) {
+            return (int) $coupon->order_id === (int) $order->id;
         }
 
         $coupon->update([
             'used_at' => now(),
             'order_id' => $order->id,
         ]);
+
+        return true;
     }
 }

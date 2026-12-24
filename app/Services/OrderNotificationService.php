@@ -6,12 +6,17 @@ use App\Mail\NewOrderAdminMail;
 use App\Mail\OrderStatusUpdatedMail;
 use App\Mail\OrderThankYouMail;
 use App\Models\Order;
+use Illuminate\Mail\Mailable;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 
 class OrderNotificationService
 {
+    /**
+     * Safe to call from both checkout and the webhook: each email goes out once.
+     * A failed email is logged and can be sent by the next call; it never throws.
+     */
     public function sendOrderConfirmationEmails(Order $order): void
     {
         $order->refresh()->load('items');
@@ -20,25 +25,29 @@ class OrderNotificationService
             return;
         }
 
-        if (! Cache::add($this->cacheKey($order), true, now()->addDays(30))) {
+        $this->sendOnce($order, $this->cacheKey($order), $order->customer_email, new OrderThankYouMail($order));
+
+        foreach ($this->adminRecipients() as $email) {
+            $this->sendOnce($order, $this->cacheKey($order).':'.md5($email), $email, new NewOrderAdminMail($order));
+        }
+    }
+
+    private function sendOnce(Order $order, string $key, string $to, Mailable $mail): void
+    {
+        if (! Cache::add($key, true, now()->addDays(30))) {
             return;
         }
 
         try {
-            Mail::to($order->customer_email)->send(new OrderThankYouMail($order));
-
-            foreach ($this->adminRecipients() as $email) {
-                Mail::to($email)->send(new NewOrderAdminMail($order));
-            }
+            Mail::to($to)->send($mail);
         } catch (\Throwable $e) {
-            Cache::forget($this->cacheKey($order));
+            Cache::forget($key);
 
-            Log::error('Order confirmation emails failed', [
+            Log::error('Order confirmation email failed', [
                 'order_id' => $order->id,
+                'mail' => $mail::class,
                 'message' => $e->getMessage(),
             ]);
-
-            throw $e;
         }
     }
 

@@ -3,20 +3,19 @@
 namespace App\Http\Controllers;
 
 use App\Models\Order;
-use App\Services\CouponService;
 use App\Services\MetaConversionsService;
 use App\Services\OrderNotificationService;
+use App\Services\OrderPaymentService;
 use App\Services\RazorpayService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 class RazorpayWebhookController extends Controller
 {
     public function __construct(
         protected RazorpayService $razorpay,
-        protected CouponService $coupons,
+        protected OrderPaymentService $payments,
         protected OrderNotificationService $orderNotifications,
         protected MetaConversionsService $meta,
     ) {}
@@ -33,7 +32,14 @@ class RazorpayWebhookController extends Controller
         $event = $payload['event'] ?? null;
 
         if ($event === 'payment.captured') {
-            $this->handlePaymentCaptured($payload);
+            try {
+                $this->handlePaymentCaptured($payload);
+            } catch (\Throwable $e) {
+                Log::error('Razorpay webhook payment.captured failed', ['message' => $e->getMessage()]);
+
+                // Anything but a 2xx makes Razorpay send the event again later.
+                return response('Temporary error', 500);
+            }
         }
 
         if ($event === 'payment.failed') {
@@ -67,46 +73,11 @@ class RazorpayWebhookController extends Controller
             return;
         }
 
-        try {
-            if (! $order->isPaid()) {
-                DB::transaction(function () use ($order, $razorpayPaymentId) {
-                    $order->refresh();
+        $this->payments->confirm($order, $razorpayPaymentId);
 
-                    if ($order->isPaid()) {
-                        return;
-                    }
-
-                    foreach ($order->items as $item) {
-                        $product = $item->product;
-                        $product?->decrement('stock', $item->quantity);
-                    }
-
-                    if ($order->coupon_id) {
-                        $coupon = $order->coupon;
-
-                        if ($coupon && ! $coupon->isUsed()) {
-                            $this->coupons->markUsed($coupon, $order);
-                        }
-                    }
-
-                    $order->update([
-                        'payment_status' => 'paid',
-                        'razorpay_payment_id' => $razorpayPaymentId,
-                        'paid_at' => now(),
-                        'status' => 'confirmed',
-                        'payment_error' => null,
-                    ]);
-                });
-            }
-
-            $this->meta->sendPurchase($order->fresh(), false);
-            $this->orderNotifications->sendOrderConfirmationEmails($order->fresh(['items']));
-        } catch (\Throwable $e) {
-            Log::error('Razorpay webhook payment.captured failed', [
-                'order_id' => $order->id,
-                'message' => $e->getMessage(),
-            ]);
-        }
+        // The payment is saved; a problem from here on must not make Razorpay retry it.
+        rescue(fn () => $this->meta->sendPurchase($order->fresh(), false));
+        rescue(fn () => $this->orderNotifications->sendOrderConfirmationEmails($order));
     }
 
     /** @param array<string, mixed> $payload */

@@ -36,6 +36,20 @@ class RazorpayService
         ])->toArray();
     }
 
+    /** The payment Razorpay captured for this Razorpay order, if any. */
+    public function capturedPaymentId(string $razorpayOrderId): ?string
+    {
+        $payments = $this->api->order->fetch($razorpayOrderId)->payments()->toArray();
+
+        foreach ($payments['items'] ?? [] as $payment) {
+            if (($payment['status'] ?? null) === 'captured') {
+                return $payment['id'];
+            }
+        }
+
+        return null;
+    }
+
     public function verifySignature(string $razorpayOrderId, string $razorpayPaymentId, string $signature): bool
     {
         try {

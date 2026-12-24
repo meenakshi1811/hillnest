@@ -7,6 +7,8 @@ use App\Models\OrderItem;
 use App\Services\CartService;
 use App\Services\CouponService;
 use App\Services\MetaConversionsService;
+use App\Services\OrderNotificationService;
+use App\Services\OrderPaymentService;
 use App\Services\RazorpayService;
 use App\Services\ShippingService;
 use App\Services\VisitTracker;
@@ -26,6 +28,8 @@ class CheckoutController extends Controller
         protected ShippingService $shipping,
         protected MetaConversionsService $meta,
         protected VisitTracker $visits,
+        protected OrderPaymentService $payments,
+        protected OrderNotificationService $orderNotifications,
     ) {}
 
     public function index(): View|RedirectResponse
@@ -125,16 +129,25 @@ class CheckoutController extends Controller
             return response()->json(['message' => 'Payment gateway is not configured. Please contact support.'], 503);
         }
 
+        // "+91 98765-43210" and "098765 43210" are both fine to type; the ten digits are kept.
+        $request->merge([
+            'customer_phone' => preg_replace('/^(?:91|0)(?=\d{10}$)/', '', preg_replace('/\D/', '', (string) $request->input('customer_phone'))),
+            'pincode' => preg_replace('/\s/', '', (string) $request->input('pincode')),
+        ]);
+
         $data = $request->validate([
             'customer_name' => ['required', 'string', 'max:255'],
             'customer_email' => ['required', 'email', 'max:255'],
-            'customer_phone' => ['required', 'string', 'max:20'],
+            'customer_phone' => ['required', 'regex:/^[6-9]\d{9}$/'],
             'shipping_address' => ['required', 'string', 'max:500'],
             'city' => ['required', 'string', 'max:100'],
             'state' => ['required', 'string', 'max:100'],
-            'pincode' => ['required', 'string', 'max:10'],
+            'pincode' => ['required', 'regex:/^[1-9]\d{5}$/'],
             'notes' => ['nullable', 'string', 'max:500'],
             'coupon_code' => ['nullable', 'string', 'max:30'],
+        ], [
+            'customer_phone.regex' => 'Please enter a valid 10-digit mobile number.',
+            'pincode.regex' => 'Please enter a valid 6-digit pincode.',
         ]);
 
         $items = $this->cart->all();
@@ -269,7 +282,6 @@ class CheckoutController extends Controller
             ]);
 
             $order = Order::query()
-                ->with('items.product')
                 ->where('id', $data['order_id'])
                 ->where('user_id', auth()->id())
                 ->firstOrFail();
@@ -300,40 +312,18 @@ class CheckoutController extends Controller
                 return response()->json(['message' => 'Payment verification failed.'], 422);
             }
 
-            DB::transaction(function () use ($order, $data) {
-                $order->refresh();
-                $order->loadMissing('items.product', 'coupon');
-
-                if ($order->isPaid()) {
-                    return;
-                }
-
-                foreach ($order->items as $item) {
-                    $item->product?->decrement('stock', $item->quantity);
-                }
-
-                if ($order->coupon_id) {
-                    $coupon = $order->coupon;
-
-                    if ($coupon && ! $coupon->isUsed()) {
-                        $this->coupons->markUsed($coupon, $order);
-                    }
-                }
-
-                $order->update([
-                    'payment_status' => 'paid',
-                    'razorpay_payment_id' => $data['razorpay_payment_id'],
-                    'paid_at' => now(),
-                    'status' => 'confirmed',
-                    'payment_error' => null,
-                ]);
-            });
+            $this->payments->confirm($order, $data['razorpay_payment_id']);
 
             $this->cart->clear();
             $this->coupons->clear();
             $this->rememberCompletedOrder($order);
-            $this->meta->sendPurchase($order->fresh(), true);
-            $this->visits->recordOrder($request, $order);
+
+            // The payment is saved, so nothing below may turn this into an error for the customer.
+            rescue(fn () => $this->meta->sendPurchase($order->fresh(), true));
+            rescue(fn () => $this->visits->recordOrder($request, $order));
+
+            // Sent after the response. The webhook sends them too; each email only goes out once.
+            app()->terminating(fn () => rescue(fn () => $this->orderNotifications->sendOrderConfirmationEmails($order)));
 
             return response()->json([
                 'success' => true,
