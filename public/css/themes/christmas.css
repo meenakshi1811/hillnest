@@ -1,0 +1,379 @@
+/*
+ * Christmas theme. Active when config/themes.php → active = 'christmas'.
+ *
+ * Loaded after style.css and themes/base.css, and every rule is scoped to
+ * html[data-theme="christmas"], so switching the theme back to 'default'
+ * leaves the original design exactly as it was.
+ *
+ * Palette: deep pine green, berry red, snow white, a touch of gold.
+ */
+
+html[data-theme="christmas"] {
+  /* Original tokens, nudged towards winter */
+  --forest: #133F2D;
+  --forest-mid: #1B5139;
+  --forest-light: #2A6B4C;
+  --cream: #FBF8F2;
+  --cream-dark: #F2EBDF;
+
+  /* Christmas tokens */
+  --xmas-red: #B3261E;
+  --xmas-red-dark: #8E1B16;
+  --xmas-red-light: #D9473D;
+  --xmas-red-pale: #FBEDEB;
+  --xmas-snow: #FFFFFF;
+  --xmas-gold: #D4A84B;
+  --xmas-snowflake: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.2' stroke-linecap='round' opacity='.16'%3E%3Cpath d='M30 18v24M18 30h24M21.5 21.5l17 17M38.5 21.5l-17 17'/%3E%3Cpath d='M88 74v20M78 84h20M81 77l14 14M95 77 81 91'/%3E%3C/g%3E%3Cg fill='%23ffffff' opacity='.18'%3E%3Ccircle cx='70' cy='26' r='1.6'/%3E%3Ccircle cx='16' cy='92' r='1.4'/%3E%3Ccircle cx='104' cy='40' r='1.2'/%3E%3Ccircle cx='48' cy='70' r='1'/%3E%3C/g%3E%3C/svg%3E");
+
+  /* Offer banner (themes/base.css) */
+  --promo-bg:
+    radial-gradient(ellipse 60% 80% at 85% 20%, rgba(217, 71, 61, 0.22) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 70% at 5% 100%, rgba(212, 168, 75, 0.14) 0%, transparent 60%),
+    linear-gradient(135deg, #0F3324 0%, #133F2D 45%, #1B5139 100%);
+  --promo-pattern: var(--xmas-snowflake);
+  --promo-ink: #F6EDD6;
+  --promo-title: #FFFFFF;
+  --promo-accent: #E8C47A;
+  --promo-notch: #164631;
+  --promo-ticket-bg: linear-gradient(180deg, #FFFFFF 0%, #FFF9F3 100%);
+  --promo-value: var(--xmas-red);
+  --promo-code-border: var(--xmas-red);
+  --promo-code-bg: var(--xmas-red-pale);
+  --promo-code-ink: var(--xmas-red-dark);
+  --promo-button-bg: var(--forest);
+  --promo-button-hover: var(--xmas-red);
+}
+
+/* ── ANNOUNCEMENT TICKER ── */
+html[data-theme="christmas"] .announcement--theme {
+  background: linear-gradient(90deg, var(--xmas-red-dark) 0%, var(--xmas-red) 50%, var(--xmas-red-dark) 100%);
+  color: #FFF6E5;
+  border-bottom: 1px solid rgba(232, 196, 122, 0.45);
+}
+
+/* ── HEADER + CHRISTMAS LIGHTS ── */
+html[data-theme="christmas"] #header {
+  background: rgba(255, 253, 249, 0.97);
+  border-bottom-color: rgba(179, 38, 30, 0.18);
+}
+
+/* A string of bulbs hanging under the header: two layers that twinkle in turn. */
+html[data-theme="christmas"] #header::before,
+html[data-theme="christmas"] #header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -11px;
+  height: 14px;
+  pointer-events: none;
+  background-repeat: repeat-x;
+  background-size: 176px 14px;
+}
+
+/* The wire, plus red and gold bulbs */
+html[data-theme="christmas"] #header::before {
+  background-image:
+    radial-gradient(ellipse 4px 6px at 22px 8px, #E2483D 0 70%, transparent 75%),
+    radial-gradient(ellipse 4px 6px at 110px 8px, #F2C14E 0 70%, transparent 75%),
+    linear-gradient(to bottom, transparent 1px, rgba(19, 63, 45, 0.55) 1px, rgba(19, 63, 45, 0.55) 2px, transparent 2px);
+  filter: drop-shadow(0 0 3px rgba(242, 120, 80, 0.55));
+  animation: xmas-twinkle 2.4s ease-in-out infinite;
+}
+
+/* Green and white bulbs */
+html[data-theme="christmas"] #header::after {
+  background-image:
+    radial-gradient(ellipse 4px 6px at 66px 8px, #3FA66B 0 70%, transparent 75%),
+    radial-gradient(ellipse 4px 6px at 154px 8px, #FFFFFF 0 70%, transparent 75%);
+  filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.7));
+  animation: xmas-twinkle 2.4s ease-in-out 1.2s infinite;
+}
+
+@keyframes xmas-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+html[data-theme="christmas"] nav a:hover,
+html[data-theme="christmas"] .nav-icon-btn:hover {
+  color: var(--xmas-red);
+}
+
+html[data-theme="christmas"] nav a::after {
+  background: var(--xmas-red);
+}
+
+html[data-theme="christmas"] .cart-btn {
+  background: var(--xmas-red);
+  color: #FFF6E5 !important;
+}
+
+html[data-theme="christmas"] .cart-btn:hover {
+  background: var(--forest) !important;
+}
+
+html[data-theme="christmas"] .cart-badge {
+  background: #FFFFFF;
+  color: var(--xmas-red-dark);
+}
+
+html[data-theme="christmas"] .nav-search__submit {
+  background: var(--xmas-red);
+}
+
+/* ── BUTTONS ── */
+html[data-theme="christmas"] .btn-primary {
+  background: var(--xmas-red);
+  color: #FFFFFF;
+  box-shadow: 0 8px 22px rgba(179, 38, 30, 0.22);
+}
+
+html[data-theme="christmas"] .btn-primary::before {
+  background: var(--forest);
+}
+
+html[data-theme="christmas"] .btn-primary:hover {
+  color: #FFFFFF;
+  box-shadow: 0 10px 26px rgba(19, 63, 45, 0.28);
+}
+
+html[data-theme="christmas"] .btn-ghost {
+  border-bottom-color: var(--xmas-red);
+}
+
+html[data-theme="christmas"] .btn-ghost:hover {
+  color: var(--xmas-red);
+}
+
+html[data-theme="christmas"] .product-card-rosier__btn:hover,
+html[data-theme="christmas"] .product-card-rosier:hover .product-card-rosier__btn,
+html[data-theme="christmas"] .product-detail__cart-btn--add,
+html[data-theme="christmas"] .pdp-sticky__btn,
+html[data-theme="christmas"] .cart-sticky__btn,
+html[data-theme="christmas"] .checkout-btn,
+html[data-theme="christmas"] .btn-collection-view {
+  background: var(--xmas-red);
+  border-color: var(--xmas-red);
+  color: #FFFFFF;
+}
+
+html[data-theme="christmas"] .product-detail__cart-btn--add:hover,
+html[data-theme="christmas"] .btn-collection-view:hover,
+html[data-theme="christmas"] .checkout-btn:hover {
+  background: var(--forest);
+  border-color: var(--forest);
+}
+
+/* ── CARDS ── */
+html[data-theme="christmas"] .product-card-rosier {
+  border-color: rgba(179, 38, 30, 0.1);
+}
+
+html[data-theme="christmas"] .product-card-rosier:hover {
+  border-color: rgba(179, 38, 30, 0.32);
+  box-shadow: 0 20px 48px rgba(19, 63, 45, 0.12), 0 0 0 4px rgba(179, 38, 30, 0.05);
+}
+
+/* ── HEADINGS & ORNAMENTS ── */
+html[data-theme="christmas"] .section-eyebrow,
+html[data-theme="christmas"] .hero h1 em {
+  color: var(--xmas-red);
+}
+
+html[data-theme="christmas"] .eyebrow-line {
+  background: var(--xmas-red);
+}
+
+/* The ❧ ornament becomes a snowflake */
+html[data-theme="christmas"] .divider-ornament span {
+  font-size: 0;
+}
+
+html[data-theme="christmas"] .divider-ornament span::before {
+  content: '❄';
+  font-size: 18px;
+  color: var(--xmas-red);
+}
+
+html[data-theme="christmas"] .divider-ornament::before {
+  background: linear-gradient(to right, transparent, var(--xmas-red));
+}
+
+html[data-theme="christmas"] .divider-ornament::after {
+  background: linear-gradient(to left, transparent, var(--xmas-red));
+}
+
+/* ── HERO ── */
+html[data-theme="christmas"] .hero {
+  background:
+    radial-gradient(circle at 88% 12%, rgba(179, 38, 30, 0.08) 0%, transparent 34%),
+    radial-gradient(circle at 6% 92%, rgba(19, 63, 45, 0.07) 0%, transparent 36%),
+    linear-gradient(135deg, #FFFFFF 0%, #FBF6EE 48%, #F3EADB 100%);
+}
+
+/* A wreath of pine around the jar */
+html[data-theme="christmas"] .hero-circle-bg {
+  border: 10px solid rgba(27, 81, 57, 0.12);
+  box-shadow:
+    inset 0 0 0 1px rgba(212, 168, 75, 0.4),
+    0 0 0 1px rgba(212, 168, 75, 0.3);
+}
+
+html[data-theme="christmas"] .feature-dot {
+  background: var(--xmas-red);
+}
+
+/* ── SCROLLING STRIP ── */
+html[data-theme="christmas"] .strip {
+  background: linear-gradient(90deg, var(--forest) 0%, #0F3324 100%);
+  border-top: 2px solid var(--xmas-red);
+  border-bottom: 2px solid var(--xmas-red);
+}
+
+html[data-theme="christmas"] .strip-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--xmas-red-light);
+  box-shadow: 0 0 6px rgba(217, 71, 61, 0.8);
+}
+
+/* ── DARK SECTIONS: falling-snow texture ── */
+html[data-theme="christmas"] .origin-section,
+html[data-theme="christmas"] .prefooter-cta {
+  background-image:
+    var(--xmas-snowflake),
+    linear-gradient(135deg, var(--forest) 0%, var(--forest-mid) 50%, #164631 100%);
+}
+
+html[data-theme="christmas"] .prefooter-cta__title em {
+  color: #F0B4AE;
+}
+
+/* ── FOOTER: candy-cane trim ── */
+html[data-theme="christmas"] .site-footer__accent {
+  height: 6px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--xmas-red) 0 10px,
+    #FFFFFF 10px 20px
+  );
+}
+
+/* ── OFFER BANNER ARTWORK (themes/christmas/promo-art) ── */
+html[data-theme="christmas"] .theme-promo {
+  border-bottom: 4px solid var(--xmas-red);
+}
+
+.xmas-art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.xmas-art__baubles {
+  position: absolute;
+  top: 0;
+  right: clamp(-40px, 2vw, 40px);
+  width: clamp(220px, 30vw, 360px);
+  height: auto;
+  opacity: 0.95;
+}
+
+.xmas-art__bauble {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: xmas-swing 5s ease-in-out infinite;
+}
+
+.xmas-art__bauble--2 { animation-delay: -1.2s; animation-duration: 5.6s; }
+.xmas-art__bauble--3 { animation-delay: -2.4s; animation-duration: 4.8s; }
+.xmas-art__bauble--4 { animation-delay: -3.1s; animation-duration: 6s; }
+
+@keyframes xmas-swing {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+.xmas-art__tree {
+  position: absolute;
+  left: clamp(-20px, 1vw, 24px);
+  bottom: -4px;
+  width: clamp(70px, 9vw, 120px);
+  height: auto;
+  opacity: 0.32;
+}
+
+.xmas-art__light {
+  animation: xmas-twinkle 1.8s ease-in-out infinite;
+}
+
+.xmas-art__light--2 { animation-delay: 0.6s; }
+.xmas-art__light--3 { animation-delay: 1.2s; }
+
+/* Ticket keeps clear of the baubles on wide screens */
+@media (min-width: 901px) {
+  html[data-theme="christmas"] .theme-promo__ticket {
+    margin-top: 40px;
+  }
+}
+
+@media (max-width: 900px) {
+  .xmas-art__baubles {
+    width: 200px;
+    right: -50px;
+    opacity: 0.55;
+  }
+
+  .xmas-art__tree { display: none; }
+}
+
+@media (max-width: 640px) {
+  html[data-theme="christmas"] #header::before,
+  html[data-theme="christmas"] #header::after {
+    bottom: -9px;
+    height: 12px;
+    background-size: 132px 12px;
+  }
+
+  html[data-theme="christmas"] #header::before {
+    background-image:
+      radial-gradient(ellipse 3px 5px at 16px 7px, #E2483D 0 70%, transparent 75%),
+      radial-gradient(ellipse 3px 5px at 82px 7px, #F2C14E 0 70%, transparent 75%),
+      linear-gradient(to bottom, transparent 1px, rgba(19, 63, 45, 0.55) 1px, rgba(19, 63, 45, 0.55) 2px, transparent 2px);
+  }
+
+  html[data-theme="christmas"] #header::after {
+    background-image:
+      radial-gradient(ellipse 3px 5px at 49px 7px, #3FA66B 0 70%, transparent 75%),
+      radial-gradient(ellipse 3px 5px at 115px 7px, #FFFFFF 0 70%, transparent 75%);
+  }
+
+  .xmas-art__baubles {
+    width: 150px;
+    right: -40px;
+    opacity: 0.4;
+  }
+}
+
+/* ── SNOWFALL CANVAS (js/themes/christmas.js) ── */
+.xmas-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 150; /* over the page, under the cart drawer (200+), menus and the sticky header */
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="christmas"] #header::before,
+  html[data-theme="christmas"] #header::after,
+  .xmas-art__bauble,
+  .xmas-art__light {
+    animation: none;
+  }
+
+  .xmas-snow { display: none; }
+}

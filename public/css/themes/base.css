@@ -1,0 +1,259 @@
+/*
+ * Shared layout for seasonal themes (loaded for every theme except "default").
+ * Covers the homepage offer banner (partials/theme-promo). Colours come from
+ * --promo-* variables, which each theme stylesheet sets; the fallbacks below
+ * are the original HillNest palette.
+ */
+
+/* ── OFFER BANNER ── */
+.theme-promo {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: clamp(44px, 6vw, 76px) clamp(20px, 4vw, 40px);
+  background: var(--promo-bg, linear-gradient(135deg, var(--forest) 0%, var(--forest-mid) 100%));
+  color: var(--promo-ink, var(--gold-pale));
+}
+
+.theme-promo__backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--promo-pattern, none);
+  pointer-events: none;
+}
+
+.theme-promo__inner {
+  position: relative;
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.85fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 72px);
+}
+
+.theme-promo__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  font-family: 'Jost', sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  color: var(--promo-accent, var(--gold-light));
+}
+
+.theme-promo__eyebrow::before {
+  content: '';
+  width: 34px;
+  height: 1px;
+  background: currentColor;
+}
+
+.theme-promo__title {
+  margin-bottom: 16px;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px, 4.2vw, 50px);
+  font-weight: 700;
+  line-height: 1.12;
+  color: var(--promo-title, var(--white));
+}
+
+.theme-promo__text {
+  max-width: 540px;
+  margin-bottom: 30px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(18px, 1.8vw, 21px);
+  line-height: 1.55;
+  color: var(--promo-ink, var(--gold-pale));
+  opacity: 0.92;
+}
+
+.theme-promo__cta {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Coupon ticket */
+.theme-promo__ticket {
+  position: relative;
+  padding: 30px clamp(22px, 3vw, 34px) 26px;
+  border-radius: 20px;
+  background: var(--promo-ticket-bg, var(--white));
+  color: var(--promo-ticket-ink, var(--text));
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+}
+
+.theme-promo__ticket:hover {
+  transform: translateY(-4px) rotate(-0.4deg);
+  box-shadow: 0 32px 72px rgba(0, 0, 0, 0.34);
+}
+
+/* Ticket notches, cut in the banner colour */
+.theme-promo__ticket::before,
+.theme-promo__ticket::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--promo-notch, var(--forest));
+  transform: translateY(-50%);
+}
+
+.theme-promo__ticket::before { left: -13px; }
+.theme-promo__ticket::after { right: -13px; }
+
+.theme-promo__value {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 10px;
+  font-family: 'Playfair Display', serif;
+  line-height: 1;
+  color: var(--promo-value, var(--forest));
+}
+
+.theme-promo__value strong {
+  font-size: clamp(54px, 6vw, 72px);
+  font-weight: 700;
+}
+
+.theme-promo__value span {
+  font-size: clamp(22px, 2.4vw, 28px);
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.theme-promo__value-note {
+  margin: 6px 0 22px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.theme-promo__code-row {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.theme-promo__code {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 14px;
+  border: 2px dashed var(--promo-code-border, var(--gold));
+  border-radius: 12px;
+  background: var(--promo-code-bg, var(--cream));
+  font-family: 'Jost', sans-serif;
+  font-size: clamp(18px, 2vw, 22px);
+  font-weight: 600;
+  letter-spacing: 4px;
+  color: var(--promo-code-ink, var(--forest));
+  user-select: all;
+}
+
+.theme-promo__copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--promo-button-bg, var(--forest));
+  color: var(--promo-button-ink, var(--white));
+  font-family: 'Jost', sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.theme-promo__copy:hover {
+  background: var(--promo-button-hover, var(--forest-light));
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+}
+
+.theme-promo__copy:focus-visible {
+  outline: 3px solid var(--promo-accent, var(--gold));
+  outline-offset: 2px;
+}
+
+.theme-promo__copy.is-copied {
+  background: var(--promo-copied-bg, #047857);
+}
+
+.theme-promo__status {
+  min-height: 18px;
+  margin-top: 10px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--promo-value, var(--forest));
+}
+
+.theme-promo__terms {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-light);
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .theme-promo__inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .theme-promo__eyebrow::before { display: none; }
+
+  .theme-promo__text {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .theme-promo__ticket {
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+}
+
+/* Phone */
+@media (max-width: 480px) {
+  .theme-promo__text { margin-bottom: 24px; }
+
+  .theme-promo__code-row { flex-direction: column; }
+
+  .theme-promo__copy { min-height: 48px; }
+
+  .theme-promo__ticket::before,
+  .theme-promo__ticket::after {
+    top: 112px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-promo__ticket,
+  .theme-promo__copy {
+    transition: none;
+  }
+
+  .theme-promo__ticket:hover { transform: none; }
+}

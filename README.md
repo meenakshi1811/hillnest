@@ -69,6 +69,25 @@ Built with **Laravel 12**, **Tailwind CSS 4**, and **Vite**.
 
 Edit prices, stock, and descriptions from the admin products section.
 
+## Seasonal Themes
+
+The storefront look is switched in one place: `config/themes.php` (or `SITE_THEME` in `.env`).
+
+| `SITE_THEME` | Result |
+|--------------|--------|
+| `christmas` | Festive colours, Christmas lights, snowfall, ticker and the XMAS2026 offer banner on the homepage |
+| `default` | The original HillNest design, exactly as before |
+
+After changing it, run `php artisan config:clear` (needed if config is cached).
+
+Theme files sit on top of the original design and never replace it:
+`public/css/themes/` (stylesheets), `public/js/themes/` (decorations),
+`resources/views/themes/<theme>/` (optional artwork).
+To add a theme (Diwali, New Year…), add an entry to `config/themes.php` and a stylesheet scoped to `html[data-theme="<theme>"]`.
+
+The promoted coupon is a normal coupon (Admin → Coupons), validated on the server at the cart, checkout and payment.
+`XMAS2026` (15% off, once per customer, valid till 31 Dec 2026) is created by `php artisan migrate`.
+
 ## Development
 
 ```bash

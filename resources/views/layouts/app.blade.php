@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en">
+@inject('theme', 'App\Services\ThemeService')
+<html lang="en" data-theme="{{ $theme->key() }}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -39,6 +40,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link href="{{ asset('css/style.css') }}?v={{ filemtime(public_path('css/style.css')) }}" rel="stylesheet" />
+  {{-- Seasonal theme (config/themes.php): layered on top of style.css, which is never changed. --}}
+  @foreach($theme->stylesheetUrls() as $themeStylesheet)
+  <link href="{{ $themeStylesheet }}" rel="stylesheet" />
+  @endforeach
   <!-- Meta Pixel Code -->
   @inject('metaConversions', 'App\Services\MetaConversionsService')
   @php($metaPixelId = $metaConversions->pixelId())
@@ -118,6 +123,9 @@
     })();
     </script>
     @endunless
+    @if($theme->scriptUrl() && ! request()->routeIs('checkout.*'))
+    <script src="{{ $theme->scriptUrl() }}" defer></script>
+    @endif
     @stack('scripts')
 </body>
 </html>

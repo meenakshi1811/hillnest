@@ -1,0 +1,77 @@
+<?php
+
+return [
+
+    /*
+    |--------------------------------------------------------------------------
+    | Active Storefront Theme
+    |--------------------------------------------------------------------------
+    |
+    | The one switch for seasonal looks. 'default' is the original HillNest
+    | design: no theme stylesheet, script or extra markup is loaded at all.
+    | Set SITE_THEME in .env (or change the fallback below), then run
+    | `php artisan config:clear` if the config is cached.
+    |
+    | A key that isn't listed under 'themes' falls back to 'default'.
+    |
+    */
+
+    'active' => env('SITE_THEME', 'christmas'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Themes
+    |--------------------------------------------------------------------------
+    |
+    | Each theme layers on top of public/css/style.css; it never replaces it.
+    |
+    |  stylesheet   Loaded after style.css. Scope every rule to
+    |               html[data-theme="<key>"] so nothing leaks into other themes.
+    |  script       Optional decorations (snow, sparkles…), loaded with defer.
+    |               Skipped on checkout pages so payment stays distraction-free.
+    |  promo        Optional homepage offer banner and announcement ticker.
+    |               The banner and the coupon line only show while
+    |               coupon_code is an all-customer coupon that is still valid
+    |               (Admin → Coupons), so an expired or deleted coupon is never
+    |               advertised. The discount itself is always worked out on
+    |               the server by the coupon system, never from this config.
+    |
+    | Optional Blade partials in resources/views/themes/<key>/ are picked up
+    | automatically: promo-art.blade.php (artwork inside the offer banner).
+    |
+    | To add a theme (Diwali, New Year…): add an entry here, a stylesheet in
+    | public/css/themes/, and optionally a script and partials.
+    |
+    */
+
+    'themes' => [
+
+        'default' => [
+            'label' => 'HillNest Original',
+        ],
+
+        'christmas' => [
+            'label' => 'Christmas',
+            'stylesheet' => 'css/themes/christmas.css',
+            'script' => 'js/themes/christmas.js',
+            'promo' => [
+                'coupon_code' => env('THEME_PROMO_COUPON', 'XMAS2026'),
+                'eyebrow' => 'The HillNest Christmas Offer',
+                'headline' => 'Celebrate Christmas with Special Savings!',
+                'text' => 'Wrap up the warmth of the Himalayas. Pure A2 bilona ghee, hand-churned in Upper Shimla, for your Christmas table and the people you love.',
+                'cta_label' => 'Shop Christmas Gifts',
+                'ticker' => [
+                    '🎄 Merry Christmas from the hills of Upper Shimla',
+                    '{coupon}',
+                    '{shipping}',
+                    '🎁 Gift pure Himalayan ghee to your loved ones this Christmas',
+                    '❄️ Small-batch A2 bilona ghee, slow-cooked over wood fire',
+                ],
+                // '{coupon}' becomes this line while the coupon is valid, and is dropped otherwise.
+                'ticker_coupon' => '🎅 Extra {value} off with code {code}',
+            ],
+        ],
+
+    ],
+
+];

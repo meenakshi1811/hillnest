@@ -1,6 +1,10 @@
 <!-- Announcement Bar -->
 @inject('shippingService', 'App\Services\ShippingService')
 @inject('saleBanner', 'App\Services\SaleBannerService')
+@inject('theme', 'App\Services\ThemeService')
+@php
+  $themeMessages = $saleBanner->isActive() ? [] : $theme->tickerMessages($shippingService->freeDeliveryLabel());
+@endphp
 @if($saleBanner->isActive())
   @php
     $saleMessages = array_values(array_filter([
@@ -17,6 +21,19 @@
         <span class="announcement-ticker__group" @if($isCopy) aria-hidden="true" @endif>
           @foreach($saleMessages as $saleMessage)
             <span class="announcement-ticker__item">{{ $saleMessage }}</span>
+          @endforeach
+        </span>
+      @endforeach
+    </a>
+  </div>
+@elseif($themeMessages)
+  {{-- Seasonal theme ticker (config/themes.php → promo.ticker). --}}
+  <div class="announcement announcement--sale announcement--theme">
+    <a href="{{ $theme->promoCoupon() ? route('home').'#theme-offer' : route('shop.index') }}" class="announcement-ticker" aria-label="{{ $themeMessages[0] }} — see the offer">
+      @foreach([false, true] as $isCopy)
+        <span class="announcement-ticker__group" @if($isCopy) aria-hidden="true" @endif>
+          @foreach($themeMessages as $themeMessage)
+            <span class="announcement-ticker__item">{{ $themeMessage }}</span>
           @endforeach
         </span>
       @endforeach

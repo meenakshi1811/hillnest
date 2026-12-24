@@ -40,6 +40,9 @@
 
 @section('content')
 
+{{-- Seasonal offer banner: renders only when the active theme has a live promo coupon. --}}
+@include('partials.theme-promo')
+
 <!-- HERO -->
 <section class="hero">
   <div class="hero-bg-pattern" aria-hidden="true"></div>
