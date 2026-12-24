@@ -43,6 +43,9 @@
 {{-- Seasonal offer banner: renders only when the active theme has a live promo coupon. --}}
 @include('partials.theme-promo')
 
+@inject('theme', 'App\Services\ThemeService')
+{{-- A seasonal theme can leave the hero out (config/themes.php → hide_home_hero). --}}
+@unless($theme->hidesHomeHero())
 <!-- HERO -->
 <section class="hero">
   <div class="hero-bg-pattern" aria-hidden="true"></div>
@@ -96,6 +99,7 @@
     </div>
   </div>
 </section>
+@endunless
 
 <!-- Strip -->
 <div class="strip">

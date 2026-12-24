@@ -70,7 +70,11 @@ class SeasonalThemeTest extends TestCase
             ->assertSee('Celebrate Christmas with Special Savings!')
             ->assertSee('data-copy-coupon="XMAS2026"', false)
             ->assertSee('Extra 15% off with code XMAS2026')
-            ->assertSee('valid till 31 Dec 2026');
+            ->assertSee('valid till 31 Dec 2026')
+            // The hero is left out; the banner headline is the page's only <h1>.
+            ->assertDontSee('<section class="hero">', false)
+            ->assertDontSee('homepage_image', false)
+            ->assertSee('<h1 class="theme-promo__title"', false);
 
         // The banner is homepage-only; the ticker and colours run site-wide.
         $this->get(route('shop.index'))
@@ -90,7 +94,8 @@ class SeasonalThemeTest extends TestCase
             ->assertDontSee('js/themes/', false)
             ->assertDontSee('theme-offer', false)
             ->assertDontSee('announcement--theme', false)
-            ->assertSee('Pure A2 Bilona Ghee from Upper Shimla');
+            ->assertSee('Pure A2 Bilona Ghee from Upper Shimla')
+            ->assertSee('<section class="hero">', false);
     }
 
     public function test_unknown_theme_falls_back_to_default(): void
@@ -110,7 +115,9 @@ class SeasonalThemeTest extends TestCase
             ->assertOk()
             ->assertSee('data-theme="christmas"', false)
             ->assertDontSee('id="theme-offer"', false)
-            ->assertDontSee('XMAS2026');
+            ->assertDontSee('XMAS2026')
+            // With no banner to replace it, the hero comes back.
+            ->assertSee('<section class="hero">', false);
     }
 
     public function test_coupon_flow_from_cart_to_paid_order(): void

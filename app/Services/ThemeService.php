@@ -64,6 +64,15 @@ class ThemeService
         return ! $this->isDefault() && View::exists($view) ? $view : null;
     }
 
+    /**
+     * Only while the offer banner is on show, so the homepage never loses
+     * both its hero and its heading once the promo coupon ends.
+     */
+    public function hidesHomeHero(): bool
+    {
+        return (bool) $this->get('hide_home_hero', false) && $this->promoCoupon() !== null;
+    }
+
     /** @return array<string, mixed> */
     public function promo(): array
     {

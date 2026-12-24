@@ -20,7 +20,11 @@
       @if(! empty($promo['eyebrow']))
         <span class="theme-promo__eyebrow">{{ $promo['eyebrow'] }}</span>
       @endif
-      <h2 class="theme-promo__title" id="theme-promo-title">{{ $promo['headline'] ?? 'A special offer for you' }}</h2>
+      {{-- The page heading when the theme hides the homepage hero, so the page keeps one <h1>. --}}
+      @php
+        $promoHeading = $theme->hidesHomeHero() ? 'h1' : 'h2';
+      @endphp
+      <{{ $promoHeading }} class="theme-promo__title" id="theme-promo-title">{{ $promo['headline'] ?? 'A special offer for you' }}</{{ $promoHeading }}>
       @if(! empty($promo['text']))
         <p class="theme-promo__text">{{ $promo['text'] }}</p>
       @endif

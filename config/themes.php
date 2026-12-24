@@ -29,6 +29,9 @@ return [
     |               html[data-theme="<key>"] so nothing leaks into other themes.
     |  script       Optional decorations (snow, sparkles…), loaded with defer.
     |               Skipped on checkout pages so payment stays distraction-free.
+    |  hide_home_hero  true to leave out the homepage hero while the offer
+    |               banner is showing; its headline then becomes the page <h1>.
+    |               The hero returns by itself once the promo coupon ends.
     |  promo        Optional homepage offer banner and announcement ticker.
     |               The banner and the coupon line only show while
     |               coupon_code is an all-customer coupon that is still valid
@@ -54,6 +57,8 @@ return [
             'label' => 'Christmas',
             'stylesheet' => 'css/themes/christmas.css',
             'script' => 'js/themes/christmas.js',
+            // Leave the regular homepage hero out while the offer banner shows; the banner takes its place.
+            'hide_home_hero' => true,
             'promo' => [
                 'coupon_code' => env('THEME_PROMO_COUPON', 'XMAS2026'),
                 'eyebrow' => 'The HillNest Christmas Offer',
