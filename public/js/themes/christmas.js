@@ -20,6 +20,62 @@
   var running = true;
   var lastTime = 0;
   var wind = 0;
+  var MARGIN = 16; // how far off-screen a flake goes before it wraps
+
+  // Six-armed crystals. Each shape lists the side twigs of one arm as
+  // [distance from centre, twig length], both as a fraction of the radius.
+  var SHAPES = [
+    [[0.5, 0.36], [0.76, 0.22]],
+    [[0.62, 0.36]],
+    [[0.34, 0.24], [0.58, 0.32], [0.8, 0.18]],
+  ];
+  var SIZES = [5, 7, 9, 12]; // radius in px
+  var sprites = []; // sprites[shape][size], drawn once so each frame only copies images
+
+  function traceCrystal(c, r, twigs) {
+    c.beginPath();
+    for (var arm = 0; arm < 6; arm++) {
+      var a = (arm * Math.PI) / 3;
+      c.moveTo(0, 0);
+      c.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+      for (var t = 0; t < twigs.length; t++) {
+        var x = Math.cos(a) * r * twigs[t][0];
+        var y = Math.sin(a) * r * twigs[t][0];
+        var len = r * twigs[t][1];
+        for (var side = -1; side <= 1; side += 2) {
+          var b = a + (side * Math.PI) / 3;
+          c.moveTo(x, y);
+          c.lineTo(x + Math.cos(b) * len, y + Math.sin(b) * len);
+        }
+      }
+    }
+  }
+
+  function makeSprite(r, twigs) {
+    var half = r + 3;
+    var sprite = document.createElement('canvas');
+    sprite.width = sprite.height = Math.ceil(half * 2 * ratio);
+    var c = sprite.getContext('2d');
+    c.scale(ratio, ratio);
+    c.translate(half, half);
+    c.lineCap = 'round';
+    traceCrystal(c, r, twigs);
+    // White crystal over a cool edge, so it shows on light and dark sections.
+    var line = Math.max(0.9, r * 0.13);
+    c.strokeStyle = 'rgba(96, 140, 176, 0.6)';
+    c.lineWidth = line + 1.2;
+    c.stroke();
+    c.strokeStyle = '#FFFFFF';
+    c.lineWidth = line;
+    c.stroke();
+    return { image: sprite, half: half };
+  }
+
+  function buildSprites() {
+    sprites = SHAPES.map(function (twigs) {
+      return SIZES.map(function (r) { return makeSprite(r, twigs); });
+    });
+  }
 
   function flakeCount() {
     // Light touch: fewer flakes on small screens.
@@ -27,15 +83,19 @@
   }
 
   function makeFlake(anywhere) {
-    var size = Math.random() * 2.4 + 1.2;
+    // Skewed, so small flakes are more common than large ones.
+    var size = Math.floor(Math.pow(Math.random(), 1.5) * SIZES.length);
     return {
       x: Math.random() * width,
-      y: anywhere ? Math.random() * height : -10,
-      r: size,
-      speed: size * 14 + Math.random() * 12, // px per second
+      y: anywhere ? Math.random() * height : -MARGIN,
+      shape: Math.floor(Math.random() * SHAPES.length),
+      size: size,
+      speed: SIZES[size] * 4 + Math.random() * 14, // px per second
       drift: Math.random() * Math.PI * 2,
       sway: Math.random() * 0.8 + 0.4,
-      alpha: Math.random() * 0.35 + 0.55,
+      alpha: Math.random() * 0.3 + 0.7,
+      angle: Math.random() * Math.PI,
+      spin: (Math.random() - 0.5) * 0.8, // radians per second
     };
   }
 
@@ -45,7 +105,7 @@
     height = window.innerHeight;
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    buildSprites();
 
     var target = flakeCount();
     while (flakes.length < target) flakes.push(makeFlake(true));
@@ -58,28 +118,30 @@
     lastTime = time;
     wind = Math.sin(time / 6000) * 12;
 
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    ctx.globalAlpha = 1;
     ctx.clearRect(0, 0, width, height);
 
     for (var i = 0; i < flakes.length; i++) {
       var f = flakes[i];
       f.drift += dt * f.sway;
+      f.angle += f.spin * dt;
       f.y += f.speed * dt;
       f.x += (Math.sin(f.drift) * 18 + wind) * dt;
 
-      if (f.y > height + 10) {
+      if (f.y > height + MARGIN) {
         flakes[i] = makeFlake(false);
         continue;
       }
-      if (f.x > width + 10) f.x = -10;
-      if (f.x < -10) f.x = width + 10;
+      if (f.x > width + MARGIN) f.x = -MARGIN;
+      if (f.x < -MARGIN) f.x = width + MARGIN;
 
-      // White flake with a faint cool edge, so it shows on light and dark sections.
-      ctx.beginPath();
-      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(255, 255, 255, ' + f.alpha + ')';
-      ctx.shadowColor = 'rgba(120, 150, 170, 0.55)';
-      ctx.shadowBlur = 3;
-      ctx.fill();
+      var sprite = sprites[f.shape][f.size];
+      var cos = Math.cos(f.angle) * ratio;
+      var sin = Math.sin(f.angle) * ratio;
+      ctx.setTransform(cos, sin, -sin, cos, f.x * ratio, f.y * ratio);
+      ctx.globalAlpha = f.alpha;
+      ctx.drawImage(sprite.image, -sprite.half, -sprite.half, sprite.half * 2, sprite.half * 2);
     }
 
     window.requestAnimationFrame(draw);
