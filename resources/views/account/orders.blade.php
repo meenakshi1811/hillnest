@@ -56,7 +56,7 @@
                             <div class="order-panel__item">
                                 <div class="order-panel__item-thumb">
                                     @if($item->product?->image_url)
-                                        <img src="{{ $item->product->image_url }}" alt="">
+                                        <img src="{{ $item->product->thumb_url }}" alt="" loading="lazy">
                                     @else
                                         <span aria-hidden="true">🫙</span>
                                     @endif

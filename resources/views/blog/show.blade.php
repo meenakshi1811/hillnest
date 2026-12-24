@@ -110,7 +110,7 @@
     @if($post->cover_image_url)
         <figure class="blog-article__cover">
             @php($coverSize = $post->cover_image && is_file(public_path($post->cover_image)) ? @getimagesize(public_path($post->cover_image)) : null)
-            <img src="{{ $post->cover_image_url }}" alt="{{ $post->cover_image_alt ?: $post->title }}" @if($coverSize) width="{{ $coverSize[0] }}" height="{{ $coverSize[1] }}" @endif fetchpriority="high" decoding="async">
+            <img src="{{ $post->cover_webp_url ?? $post->cover_image_url }}" alt="{{ $post->cover_image_alt ?: $post->title }}" @if($coverSize) width="{{ $coverSize[0] }}" height="{{ $coverSize[1] }}" @endif fetchpriority="high" decoding="async">
         </figure>
     @endif
 

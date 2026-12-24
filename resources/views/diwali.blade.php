@@ -3,6 +3,9 @@
 @section('title', $coupon ? 'Diwali Offer: Extra '.$coupon->value_label.' off — HillNest' : 'Diwali Offer — HillNest')
 @section('meta_description', 'Unwrap your HillNest Diwali gift: an extra discount on pure A2 bilona ghee from Upper Shimla. Open the gift to reveal your coupon code.')
 @section('fireworks', 'page')
+@unless($coupon)
+    @section('robots', 'noindex')
+@endunless
 
 @section('content')
 <section class="diwali-hero" data-diwali>
@@ -11,7 +14,7 @@
     <div class="diwali-hero__garland" aria-hidden="true"></div>
 
     <div class="diwali-hero__inner">
-        <p class="diwali-hero__eyebrow"><span aria-hidden="true">🪔</span> Diwali Sale is Live</p>
+        <p class="diwali-hero__eyebrow"><span aria-hidden="true">🪔</span> {{ $coupon ? 'Diwali Sale is Live' : 'Happy Diwali' }}</p>
 
         @if($coupon)
             <h1 class="diwali-hero__title">A Diwali gift <em>from the hills</em></h1>

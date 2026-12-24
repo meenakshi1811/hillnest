@@ -111,13 +111,16 @@
         <div class="about-apple">
             <div class="about-apple__visual">
                 <div class="about-apple__farm-frame">
-                    <img
-                        src="{{ asset('images/apple-farm.jpg') }}?v={{ @filemtime(public_path('images/apple-farm.jpg')) }}"
-                        alt="HillNest apple orchard in Upper Shimla with ripe red apples"
-                        class="about-apple__farm-image"
-                        loading="lazy"
-                        decoding="async"
-                    >
+                    <picture>
+                        <source srcset="{{ asset('images/apple-farm.webp') }}" type="image/webp">
+                        <img
+                            src="{{ asset('images/apple-farm.jpg') }}?v={{ @filemtime(public_path('images/apple-farm.jpg')) }}"
+                            alt="HillNest apple orchard in Upper Shimla with ripe red apples"
+                            class="about-apple__farm-image"
+                            loading="lazy"
+                            decoding="async"
+                        >
+                    </picture>
                 </div>
                 <span class="about-apple__badge">Coming Soon</span>
             </div>

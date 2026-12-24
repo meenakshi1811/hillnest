@@ -63,6 +63,14 @@ class BlogPost extends Model
         return file_exists(public_path($this->cover_image)) ? asset($this->cover_image) : null;
     }
 
+    /** Smaller WebP copy saved beside the cover, e.g. images/blog/x.webp for x.jpg. */
+    public function getCoverWebpUrlAttribute(): ?string
+    {
+        $webp = (string) preg_replace('/\.(png|jpe?g)$/i', '.webp', (string) $this->cover_image);
+
+        return $webp !== '' && $webp !== $this->cover_image && ! str_starts_with($webp, 'http') && file_exists(public_path($webp)) ? asset($webp) : null;
+    }
+
     public function getReadingMinutesAttribute(): int
     {
         return max(1, (int) ceil(str_word_count(strip_tags($this->body ?? '')) / 200));

@@ -1,7 +1,7 @@
 <article class="blog-card">
     <a href="{{ route('blog.show', $post) }}" class="blog-card__media" tabindex="-1" aria-hidden="true">
         @if($post->cover_image_url)
-            <img src="{{ $post->cover_image_url }}" alt="" @if(empty($eager)) loading="lazy" @endif decoding="async">
+            <img src="{{ $post->cover_webp_url ?? $post->cover_image_url }}" alt="" @if(empty($eager)) loading="lazy" @endif decoding="async">
         @else
             <span class="blog-card__placeholder">{{ $post->category ?: 'HillNest' }}</span>
         @endif

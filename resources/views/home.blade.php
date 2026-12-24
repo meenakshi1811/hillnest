@@ -262,7 +262,7 @@
         <div class="founders-duo">
           <article class="founder-card">
             <div class="founder-card__media">
-              <img src="{{ asset('images/founders/sakshi.jpeg') }}" alt="Sakshi Nanta — Founder of HillNest" loading="lazy" decoding="async">
+              <img src="{{ asset('images/founders/sakshi.webp') }}" alt="Sakshi Nanta — Founder of HillNest" loading="lazy" decoding="async">
             </div>
             <div class="founder-card__meta">
               <h3 class="founder-card__name">Sakshi Nanta</h3>
@@ -278,7 +278,7 @@
 
           <article class="founder-card">
             <div class="founder-card__media">
-              <img src="{{ asset('images/founders/meenakshi.jpeg') }}" alt="Meenakshi Nanta — Co-founder of HillNest" loading="lazy" decoding="async">
+              <img src="{{ asset('images/founders/meenakshi.webp') }}" alt="Meenakshi Nanta — Co-founder of HillNest" loading="lazy" decoding="async">
             </div>
             <div class="founder-card__meta">
               <h3 class="founder-card__name">Meenakshi Nanta</h3>

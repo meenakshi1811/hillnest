@@ -41,11 +41,8 @@ Built with **Laravel 12**, **Tailwind CSS 4**, and **Vite**.
 
 ## Default Admin Login
 
-| Email | Password |
-|-------|----------|
-| `admin@hillnest.in` | `admin123` |
-
-**Change this password immediately in production.**
+The seeder creates `admin@hillnest.in` and prints a random password once. To choose your own,
+set `ADMIN_PASSWORD` in `.env` before the first `php artisan db:seed`.
 
 ## Customer Flow
 

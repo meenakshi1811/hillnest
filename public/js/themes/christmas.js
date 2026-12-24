@@ -29,7 +29,9 @@
     [[0.62, 0.36]],
     [[0.34, 0.24], [0.58, 0.32], [0.8, 0.18]],
   ];
-  var SIZES = [5, 7, 9, 12]; // radius in px
+  // Phones get fewer, smaller, fainter flakes, so text stays easy to read.
+  var PHONE = window.innerWidth <= 640;
+  var SIZES = PHONE ? [3, 4, 5, 6] : [5, 7, 9, 12]; // radius in px
   var sprites = []; // sprites[shape][size], drawn once so each frame only copies images
 
   function traceCrystal(c, r, twigs) {
@@ -78,7 +80,7 @@
   }
 
   function flakeCount() {
-    // Light touch: fewer flakes on small screens.
+    if (PHONE) return 9;
     return Math.round(Math.min(70, Math.max(18, width / 26)));
   }
 
@@ -93,7 +95,7 @@
       speed: SIZES[size] * 4 + Math.random() * 14, // px per second
       drift: Math.random() * Math.PI * 2,
       sway: Math.random() * 0.8 + 0.4,
-      alpha: Math.random() * 0.3 + 0.7,
+      alpha: PHONE ? Math.random() * 0.2 + 0.3 : Math.random() * 0.3 + 0.7,
       angle: Math.random() * Math.PI,
       spin: (Math.random() - 0.5) * 0.8, // radians per second
     };

@@ -13,6 +13,8 @@ use Illuminate\Validation\ValidationException;
 
 class ProductReviewService
 {
+    public function __construct(private ImageOptimizer $optimizer) {}
+
     public function canReviewOrderItem(User $user, OrderItem $orderItem): bool
     {
         $orderItem->loadMissing('order');
@@ -118,7 +120,15 @@ class ProductReviewService
         $paths = [];
 
         foreach ($files as $file) {
-            $filename = Str::uuid()->toString().'.'.$file->getClientOriginalExtension();
+            $name = Str::uuid()->toString();
+
+            if ($this->optimizer->toWebp($file->getRealPath(), $directory.'/'.$name.'.webp')) {
+                $paths[] = 'images/reviews/'.$name.'.webp';
+
+                continue;
+            }
+
+            $filename = $name.'.'.$file->extension();
             $file->move($directory, $filename);
             $paths[] = 'images/reviews/'.$filename;
         }

@@ -62,7 +62,7 @@ return [
             'promo' => [
                 'coupon_code' => env('THEME_PROMO_COUPON', 'XMAS2026'),
                 'eyebrow' => 'The HillNest Christmas Offer',
-                'headline' => 'Celebrate Christmas with Special Savings!',
+                'headline' => 'Special Christmas Savings on Pure A2 Bilona Ghee',
                 'text' => 'Wrap up the warmth of the Himalayas. Pure A2 bilona ghee, hand-churned in Upper Shimla, for your Christmas table and the people you love.',
                 'cta_label' => 'Shop Christmas Gifts',
                 'ticker' => [

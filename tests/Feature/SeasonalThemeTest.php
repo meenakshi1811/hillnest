@@ -67,7 +67,7 @@ class SeasonalThemeTest extends TestCase
             ->assertSee('css/themes/christmas.css', false)
             ->assertSee('js/themes/christmas.js', false)
             ->assertSee('id="theme-offer"', false)
-            ->assertSee('Celebrate Christmas with Special Savings!')
+            ->assertSee('Special Christmas Savings on Pure A2 Bilona Ghee')
             ->assertSee('data-copy-coupon="XMAS2026"', false)
             ->assertSee('Extra 15% off with code XMAS2026')
             ->assertSee('valid till 31 Dec 2026')

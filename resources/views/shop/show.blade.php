@@ -1,7 +1,8 @@
 @extends('layouts.app')
 
 @section('title', $product->name . ' — HillNest')
-@section('meta_description', Str::limit($product->short_description ?: $product->description, 155))
+{{-- The short description alone is too short for a search result, so the full one fills it up. --}}
+@section('meta_description', Str::limit(Str::squish(rtrim((string) $product->short_description, '. ').($product->short_description ? '. ' : '').$product->description), 155))
 @section('og_type', 'product')
 @section('og_image', $product->image_url)
 
@@ -311,7 +312,7 @@
                         <div class="review-photos">
                             @foreach($review->imageUrls() as $url)
                                 <a href="{{ $url }}" class="review-photos__item" target="_blank" rel="noopener noreferrer">
-                                    <img src="{{ $url }}" alt="Review photo from {{ $review->user->publicDisplayName() }}">
+                                    <img src="{{ $url }}" loading="lazy" alt="Review photo from {{ $review->user->publicDisplayName() }}">
                                 </a>
                             @endforeach
                         </div>

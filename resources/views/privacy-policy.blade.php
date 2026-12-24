@@ -12,7 +12,7 @@
 
             <div class="legal-content">
                 <p>Welcome to HillNest. We respect your privacy and are committed to protecting the personal information you share with us when you visit our website, create an account, or place an order. This Privacy Policy explains what data we collect, how we use it, and the choices you have.</p>
-                <p>By using <strong>hillnest.in</strong> (the "Website") or purchasing our products, you agree to the practices described in this policy.</p>
+                <p>By using <strong>hillnest.co</strong> (the "Website") or purchasing our products, you agree to the practices described in this policy.</p>
 
                 <h2>1. Who We Are</h2>
                 <p>HillNest is a direct-to-consumer brand based at Chhajpur, Upper Shimla, Village Dharmana, P.O. Anti, Tehsil Jubbal, Distt. Shimla, Himachal Pradesh, India. We sell pure A2 bilona cow ghee and related food products through our online store.</p>

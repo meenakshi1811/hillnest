@@ -11493,3 +11493,98 @@ a.contact-card:hover {
   .order-detail-summary__head h2,
   .order-detail-reviews__head h3 { font-size: 23px; line-height: 1.15; }
 }
+
+/* Checkout: the order list folds away on phones only. */
+.checkout-summary__toggle { display: none; }
+
+@media (max-width: 640px) {
+  /* ── Checkout ── */
+  .checkout-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
+  .checkout-field { grid-column: 1 / -1; align-content: start; }
+  .checkout-field--half { grid-column: auto; }
+  .checkout-input,
+  .checkout-textarea { font-size: 16px; } /* below 16px iPhones zoom in on tap */
+  .checkout-textarea { min-height: 76px; }
+  .checkout-card,
+  .checkout-summary { padding: 20px 16px; }
+
+  .checkout-summary__toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 48px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--forest);
+    font: 600 14px 'Jost', sans-serif;
+    cursor: pointer;
+  }
+  .checkout-summary__toggle svg { transition: transform 0.2s ease; }
+  .checkout-summary__toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .checkout-summary__toggle[aria-expanded="false"] + .checkout-summary__items { display: none; }
+
+  button.cart-sticky__btn { border: 0; cursor: pointer; }
+  button.cart-sticky__btn:disabled { opacity: 0.6; }
+
+  /* ── Login and sign-up: straight to the form ── */
+  .auth-story { min-height: 0; padding: 24px 22px; }
+  .auth-story > p,
+  .auth-benefits { display: none; }
+  .auth-story h2 { margin: 0; font-size: 22px; }
+
+  /* ── Product grid: a last card without a neighbour fills the row ── */
+  .shop-products-grid > .product-card-rosier:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: stretch;
+  }
+  .shop-products-grid > .product-card-rosier:last-child:nth-child(odd) .product-card-rosier__visual { flex: 0 0 46%; }
+  .shop-products-grid > .product-card-rosier:last-child:nth-child(odd) .product-card-rosier__media { height: 100%; }
+  .shop-products-grid > .product-card-rosier:last-child:nth-child(odd) .product-card-rosier__body { flex: 1; min-width: 0; justify-content: center; }
+
+  .product-card-rosier__btn { min-height: 44px; font-size: 11.5px; letter-spacing: 1px; }
+  .product-card-rosier__type,
+  .product-card-rosier__save { font-size: 10.5px; letter-spacing: 1px; }
+  .product-card-rosier__badge,
+  .product-card-rosier__badges .product-badge { font-size: 10px; letter-spacing: 0.6px; }
+
+  /* ── Home: the five steps swipe sideways ── */
+  .origin-steps {
+    flex-direction: row;
+    gap: 12px;
+    margin: 0 -20px;
+    padding: 0 20px 8px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 20px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .origin-steps::-webkit-scrollbar { display: none; }
+  .origin-step { display: flex; flex: 0 0 82%; flex-direction: column; scroll-snap-align: start; }
+  .origin-step__marker { flex-direction: row; gap: 12px; padding: 0 0 10px; }
+  .origin-step__marker::after { min-height: 0; height: 2px; margin: 0; }
+  .origin-step__card { flex: 1; margin-bottom: 0; }
+
+  .origin-trust,
+  .founders-trust { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 24px; }
+  .origin-trust li,
+  .founders-trust li { padding: 14px 12px; text-align: center; }
+  .founders-trust li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .origin-trust span { color: rgba(255, 255, 255, 0.75); }
+  .founders-trust span { font-size: 13.5px; line-height: 1.45; }
+
+  /* ── My Account: orders without the long scroll ── */
+  .account-sidebar { gap: 10px; }
+  .account-user-card { padding: 14px 16px; }
+  .account-menu { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 6px; border-radius: 16px; }
+  .account-menu__link { justify-content: center; gap: 6px; min-height: 44px; padding: 0 4px; font-size: 12px; letter-spacing: 0.3px; text-align: center; }
+  .account-menu__link svg { width: 15px; height: 15px; }
+  .account-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .account-stat--wide { grid-column: auto; }
+  .account-stat { padding: 12px 6px; }
+  .account-stat__value { font-size: 18px; }
+  .account-stat__label { font-size: 10.5px; letter-spacing: 0.6px; }
+}

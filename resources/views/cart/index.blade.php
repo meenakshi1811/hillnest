@@ -52,7 +52,7 @@
                         data-unit-price="{{ $item['product']->price }}"
                     >
                         <a href="{{ route('shop.show', $item['product']) }}" class="cart-line-item__media">
-                            <img src="{{ $item['product']->image_url }}" alt="{{ $item['product']->name }}">
+                            <img src="{{ $item['product']->thumb_url }}" alt="{{ $item['product']->name }}">
                         </a>
 
                         <div class="cart-line-item__body">
@@ -123,7 +123,7 @@
                     @foreach($items as $item)
                     <li data-summary-item data-product-id="{{ $item['product']->id }}">
                         <div class="cart-summary__item-thumb">
-                            <img src="{{ $item['product']->image_url }}" alt="">
+                            <img src="{{ $item['product']->thumb_url }}" alt="">
                         </div>
                         <div>
                             <span class="cart-summary__item-name">{{ $item['product']->card_title ?? $item['product']->name }}</span>

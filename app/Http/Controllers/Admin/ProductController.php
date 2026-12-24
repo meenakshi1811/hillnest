@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\DataTables\ProductsDataTable;
 use App\Http\Controllers\Controller;
 use App\Models\Product;
+use App\Services\ImageOptimizer;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -158,6 +159,11 @@ class ProductController extends Controller
         $filename = Str::slug($name).'-'.time().'.'.$file->getClientOriginalExtension();
         $file->move($directory, $filename);
 
+        // Product::image_webp_url picks this copy up by its name.
+        if (! str_ends_with(strtolower($filename), '.webp')) {
+            app(ImageOptimizer::class)->toWebp($directory.'/'.$filename, preg_replace('/\.\w+$/', '.webp', $directory.'/'.$filename));
+        }
+
         return 'images/products/'.$filename;
     }
 
@@ -167,10 +173,10 @@ class ProductController extends Controller
             return;
         }
 
-        $fullPath = public_path($path);
-
-        if (is_file($fullPath)) {
-            @unlink($fullPath);
+        foreach ([$path, (string) preg_replace('/\.(png|jpe?g)$/i', '.webp', $path)] as $file) {
+            if (is_file(public_path($file))) {
+                @unlink(public_path($file));
+            }
         }
     }
 

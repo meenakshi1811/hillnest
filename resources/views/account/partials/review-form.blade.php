@@ -4,7 +4,7 @@
     <div class="order-review-card__product">
         <div class="order-review-card__thumb">
             @if($item->product?->image_url)
-                <img src="{{ $item->product->image_url }}" alt="">
+                <img src="{{ $item->product->thumb_url }}" alt="">
             @else
                 <span aria-hidden="true">🫙</span>
             @endif

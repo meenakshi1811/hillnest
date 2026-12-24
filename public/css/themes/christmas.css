@@ -181,6 +181,11 @@ html[data-theme="christmas"] .hero h1 em {
   color: var(--xmas-red);
 }
 
+/* Red on dark green is hard to read, so dark sections keep the gold label. */
+html[data-theme="christmas"] .origin-header .section-eyebrow {
+  color: var(--gold-light);
+}
+
 html[data-theme="christmas"] .eyebrow-line {
   background: var(--xmas-red);
 }

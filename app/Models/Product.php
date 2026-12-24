@@ -93,6 +93,12 @@ class Product extends Model
         return $webp !== $this->image && file_exists(public_path($webp)) ? asset($webp) : null;
     }
 
+    /** For small pictures (cart, checkout, orders): the light WebP copy when there is one. */
+    public function getThumbUrlAttribute(): string
+    {
+        return $this->image_webp_url ?? $this->image_url;
+    }
+
     public function getRouteKeyName(): string
     {
         return 'slug';

@@ -66,7 +66,7 @@
 
                         <div class="checkout-field">
                             <label class="checkout-label" for="customer_phone">Phone *</label>
-                            <input class="checkout-input" type="text" id="customer_phone" name="customer_phone" value="{{ old('customer_phone', $user?->phone) }}" required autocomplete="tel">
+                            <input class="checkout-input" type="tel" inputmode="tel" maxlength="16" pattern="[+0-9 \-]{10,16}" title="10-digit mobile number" id="customer_phone" name="customer_phone" value="{{ old('customer_phone', $user?->phone) }}" required autocomplete="tel">
                             @error('customer_phone')<p class="checkout-field-error">{{ $message }}</p>@enderror
                         </div>
 
@@ -76,22 +76,22 @@
                             @error('shipping_address')<p class="checkout-field-error">{{ $message }}</p>@enderror
                         </div>
 
-                        <div class="checkout-field">
+                        <div class="checkout-field checkout-field--half">
                             <label class="checkout-label" for="city">City *</label>
                             <input class="checkout-input" type="text" id="city" name="city" value="{{ old('city') }}" required autocomplete="address-level2">
                             @error('city')<p class="checkout-field-error">{{ $message }}</p>@enderror
+                        </div>
+
+                        <div class="checkout-field checkout-field--half">
+                            <label class="checkout-label" for="pincode">Pincode *</label>
+                            <input class="checkout-input" type="text" id="pincode" name="pincode" value="{{ old('pincode') }}" required autocomplete="postal-code" inputmode="numeric" maxlength="6" pattern="[1-9][0-9]{5}" title="6-digit pincode">
+                            @error('pincode')<p class="checkout-field-error">{{ $message }}</p>@enderror
                         </div>
 
                         <div class="checkout-field">
                             <label class="checkout-label" for="state">State *</label>
                             <input class="checkout-input" type="text" id="state" name="state" value="{{ old('state', 'Himachal Pradesh') }}" required autocomplete="address-level1">
                             @error('state')<p class="checkout-field-error">{{ $message }}</p>@enderror
-                        </div>
-
-                        <div class="checkout-field">
-                            <label class="checkout-label" for="pincode">Pincode *</label>
-                            <input class="checkout-input" type="text" id="pincode" name="pincode" value="{{ old('pincode') }}" required autocomplete="postal-code">
-                            @error('pincode')<p class="checkout-field-error">{{ $message }}</p>@enderror
                         </div>
 
                         <div class="checkout-field checkout-field--full">
@@ -114,11 +114,16 @@
                     <h2>Your Order</h2>
                 </div>
 
-                <ul class="checkout-summary__items">
+                <button type="button" class="checkout-summary__toggle" data-summary-toggle aria-expanded="false" aria-controls="checkout-summary-items">
+                    <span>{{ $itemCount }} {{ Str::plural('item', $itemCount) }} in this order</span>
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+
+                <ul class="checkout-summary__items" id="checkout-summary-items">
                     @foreach($items as $item)
                     <li>
                         <div class="checkout-summary__item-thumb">
-                            <img src="{{ $item['product']->image_url }}" alt="">
+                            <img src="{{ $item['product']->thumb_url }}" alt="">
                         </div>
                         <div>
                             <span class="checkout-summary__item-name">{{ $item['product']->name }}</span>
@@ -165,9 +170,18 @@
                 <p class="checkout-field-error" data-payment-error hidden></p>
 
                 <button type="submit" class="btn-primary checkout-summary__submit" data-checkout-submit>
-                    <span>Pay ₹{{ number_format($total, 0) }}</span>
+                    <span>Pay ₹<span data-pay-total>{{ number_format($total, 0) }}</span></span>
                 </button>
             </aside>
+
+            {{-- Phone only: total and pay button stay in reach while the form scrolls. --}}
+            <div class="cart-sticky" data-checkout-sticky>
+                <div class="cart-sticky__info">
+                    <span class="cart-sticky__label">Total</span>
+                    <strong class="cart-sticky__total">₹<span data-pay-total>{{ number_format($total, 0) }}</span></strong>
+                </div>
+                <button type="submit" class="cart-sticky__btn" data-checkout-submit>Pay now</button>
+            </div>
         </form>
     </div>
 </section>

@@ -2010,4 +2010,13 @@ body.admin-page button.admin-icon-btn {
 @media (max-width: 639px) {
   .admin-main { padding-top: 18px; }
   .admin-page-header__title { font-size: 24px; }
+
+  .admin-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .admin-stat-card { padding: 16px 14px; }
+  .admin-stat-card__label { font-size: 11px; letter-spacing: 0.6px; }
+  .admin-stat-card__value { font-size: 22px; overflow-wrap: anywhere; }
+
+  /* Wide tables scroll inside their card instead of pushing it off the screen. */
+  .admin-grid-2,
+  .admin-grid-3 { grid-template-columns: minmax(0, 1fr); }
 }

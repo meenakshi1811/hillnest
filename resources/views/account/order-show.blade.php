@@ -62,7 +62,7 @@
                             <li class="order-detail-item">
                                 <div class="order-detail-item__thumb">
                                     @if($item->product?->image_url)
-                                        <img src="{{ $item->product->image_url }}" alt="">
+                                        <img src="{{ $item->product->thumb_url }}" alt="">
                                     @else
                                         <span aria-hidden="true">🫙</span>
                                     @endif

@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', function () {
   if (!form) return;
 
   var csrf = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
-  var submitBtn = form.querySelector('[data-checkout-submit]');
+  var submitBtns = form.querySelectorAll('[data-checkout-submit]');
   var overlay = document.querySelector('[data-payment-overlay]');
   var overlayMessage = overlay?.querySelector('[data-payment-overlay-message]');
   var paymentError = form.querySelector('[data-payment-error]');
@@ -56,6 +56,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!paymentError) return;
     paymentError.textContent = message;
     paymentError.hidden = false;
+    paymentError.scrollIntoView({ block: 'center' });
   }
 
   function clearPaymentError() {
@@ -65,9 +66,10 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   function setSubmitting(isSubmitting) {
-    if (!submitBtn) return;
-    submitBtn.disabled = isSubmitting;
-    submitBtn.setAttribute('aria-busy', isSubmitting ? 'true' : 'false');
+    submitBtns.forEach(function (btn) {
+      btn.disabled = isSubmitting;
+      btn.setAttribute('aria-busy', isSubmitting ? 'true' : 'false');
+    });
   }
 
   function getFormData() {
@@ -224,6 +226,24 @@ document.addEventListener('DOMContentLoaded', function () {
         showPaymentError(error.message || 'Unable to start payment. Please try again.');
       });
   });
+
+  // Phones: the item list opens on tap, and the pay bar hides while the real button is on screen.
+  var toggle = form.querySelector('[data-summary-toggle]');
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      var open = toggle.getAttribute('aria-expanded') !== 'true';
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+
+  var payBar = form.querySelector('[data-checkout-sticky]');
+  var payBtn = form.querySelector('.checkout-summary__submit');
+  if (payBar && payBtn && 'IntersectionObserver' in window) {
+    document.body.classList.add('has-cart-sticky');
+    new IntersectionObserver(function (entries) {
+      payBar.classList.toggle('is-visible', !entries[0].isIntersecting);
+    }).observe(payBtn);
+  }
 
   window.addEventListener('beforeunload', function (event) {
     if (allowPageLeave || !document.body.classList.contains('payment-overlay-active')) {

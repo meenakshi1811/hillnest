@@ -6,20 +6,28 @@ use App\Models\Product;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        User::updateOrCreate(
+        // Only on first run: seeding again never resets an existing admin's password.
+        $password = env('ADMIN_PASSWORD') ?: Str::password(16, symbols: false);
+
+        $admin = User::firstOrCreate(
             ['email' => 'admin@hillnest.in'],
             [
                 'name' => 'Hillnest Admin',
                 'phone' => '9876543210',
-                'password' => Hash::make('admin123'),
+                'password' => Hash::make($password),
                 'is_admin' => true,
             ]
         );
+
+        if ($admin->wasRecentlyCreated) {
+            $this->command?->warn("Admin login: {$admin->email} / {$password} (shown once, please save it)");
+        }
 
         $products = [
             [

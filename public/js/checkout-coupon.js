@@ -46,6 +46,10 @@ document.addEventListener('DOMContentLoaded', function () {
     totals.querySelector('[data-total-shipping]').textContent =
       summary.shipping > 0 ? formatMoney(summary.shipping) : 'FREE';
     totals.querySelector('[data-total-grand]').textContent = formatMoney(summary.total);
+
+    document.querySelectorAll('[data-pay-total]').forEach(function (el) {
+      el.textContent = Math.round(summary.total).toLocaleString('en-IN');
+    });
   }
 
   function markOffers(appliedCode) {
