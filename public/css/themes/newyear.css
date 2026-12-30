@@ -305,8 +305,39 @@ html[data-theme="newyear"] .theme-promo__terms {
 .ny-art__digit--4 { transform-origin: 276px 0; animation-delay: -3.6s; animation-duration: 6.4s; }
 
 @keyframes ny-swing {
-  0%, 100% { transform: rotate(-2deg); }
-  50% { transform: rotate(2deg); }
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+
+/* On page load the digits drop in one after another and bounce on their threads */
+.ny-art__drop { animation: ny-drop 1.3s both; }
+.ny-art__drop--1 { animation-delay: 0.15s; }
+.ny-art__drop--2 { animation-delay: 0.35s; }
+.ny-art__drop--3 { animation-delay: 0.55s; }
+.ny-art__drop--4 { animation-delay: 0.75s; }
+
+@keyframes ny-drop {
+  0% { transform: translateY(-170px); animation-timing-function: ease-in; }
+  45% { transform: translateY(0); animation-timing-function: ease-out; }
+  62% { transform: translateY(-26px); animation-timing-function: ease-in; }
+  78% { transform: translateY(0); animation-timing-function: ease-out; }
+  88% { transform: translateY(-8px); animation-timing-function: ease-in; }
+  100% { transform: translateY(0); }
+}
+
+/* Sparkles around the year */
+.ny-art__spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ny-spark 2.8s ease-in-out 1.6s infinite both;
+}
+
+.ny-art__spark--2 { animation-delay: 2.5s; }
+.ny-art__spark--3 { animation-delay: 3.4s; }
+
+@keyframes ny-spark {
+  0%, 60%, 100% { opacity: 0; transform: scale(0.2) rotate(0deg); }
+  30% { opacity: 1; transform: scale(1) rotate(45deg); }
 }
 
 /* Foil edge along the top of the ticket */
@@ -372,10 +403,14 @@ html[data-theme="newyear"] .theme-promo__code {
 
 @media (prefers-reduced-motion: reduce) {
   html[data-theme="newyear"] #header::after,
+  .ny-art__drop,
   .ny-art__digit,
+  .ny-art__spark,
   .ny-art__window {
     animation: none;
   }
+
+  .ny-art__shine { display: none; }
 
   .ny-confetti,
   .ny-sky { display: none; }

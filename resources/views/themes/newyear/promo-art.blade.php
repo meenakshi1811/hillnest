@@ -25,26 +25,54 @@
         <stop offset=".45" stop-color="#E6BD66"/>
         <stop offset="1" stop-color="#B27F28"/>
       </linearGradient>
+      {{-- A band of light that crosses all four digits, then rests before the next pass --}}
+      <linearGradient id="ny-shine" gradientUnits="userSpaceOnUse" x1="-90" y1="40" x2="-10" y2="70">
+        <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+        <stop offset=".5" stop-color="#FFFFFF" stop-opacity=".95"/>
+        <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+        <animateTransform attributeName="gradientTransform" type="translate" values="0 0;460 0;460 0" keyTimes="0;.36;1" dur="5s" begin="1.8s" repeatCount="indefinite"/>
+      </linearGradient>
     </defs>
-    <g class="ny-art__digit ny-art__digit--1">
-      <path d="M44 0V50" stroke="#D9AE55" stroke-width="1.2"/>
-      <circle cx="44" cy="48" r="3" fill="#F3D998"/>
-      <text x="44" y="112" fill="url(#ny-foil)" stroke="#8F6A22" stroke-width=".6">2</text>
+    <g class="ny-art__drop ny-art__drop--1">
+      <g class="ny-art__digit ny-art__digit--1">
+        <path d="M44 0V50" stroke="#D9AE55" stroke-width="1.2"/>
+        <circle cx="44" cy="48" r="3" fill="#F3D998"/>
+        <text x="44" y="112" fill="url(#ny-foil)" stroke="#8F6A22" stroke-width=".6">2</text>
+        <text class="ny-art__shine" x="44" y="112" fill="url(#ny-shine)">2</text>
+      </g>
     </g>
-    <g class="ny-art__digit ny-art__digit--2">
-      <path d="M122 0V66" stroke="#D9AE55" stroke-width="1.2"/>
-      <circle cx="122" cy="64" r="3" fill="#F3D998"/>
-      <text x="122" y="128" fill="url(#ny-foil)" stroke="#8F6A22" stroke-width=".6">0</text>
+    <g class="ny-art__drop ny-art__drop--2">
+      <g class="ny-art__digit ny-art__digit--2">
+        <path d="M122 0V66" stroke="#D9AE55" stroke-width="1.2"/>
+        <circle cx="122" cy="64" r="3" fill="#F3D998"/>
+        <text x="122" y="128" fill="url(#ny-foil)" stroke="#8F6A22" stroke-width=".6">0</text>
+        <text class="ny-art__shine" x="122" y="128" fill="url(#ny-shine)">0</text>
+      </g>
     </g>
-    <g class="ny-art__digit ny-art__digit--3">
-      <path d="M200 0V46" stroke="#D9AE55" stroke-width="1.2"/>
-      <circle cx="200" cy="44" r="3" fill="#F3D998"/>
-      <text x="200" y="108" fill="url(#ny-foil)" stroke="#8F6A22" stroke-width=".6">2</text>
+    <g class="ny-art__drop ny-art__drop--3">
+      <g class="ny-art__digit ny-art__digit--3">
+        <path d="M200 0V46" stroke="#D9AE55" stroke-width="1.2"/>
+        <circle cx="200" cy="44" r="3" fill="#F3D998"/>
+        <text x="200" y="108" fill="url(#ny-foil)" stroke="#8F6A22" stroke-width=".6">2</text>
+        <text class="ny-art__shine" x="200" y="108" fill="url(#ny-shine)">2</text>
+      </g>
     </g>
-    <g class="ny-art__digit ny-art__digit--4">
-      <path d="M276 0V62" stroke="#D9AE55" stroke-width="1.2"/>
-      <circle cx="276" cy="60" r="3" fill="#F3D998"/>
-      <text x="276" y="124" fill="url(#ny-foil)" stroke="#8F6A22" stroke-width=".6">7</text>
+    <g class="ny-art__drop ny-art__drop--4">
+      <g class="ny-art__digit ny-art__digit--4">
+        <path d="M276 0V62" stroke="#D9AE55" stroke-width="1.2"/>
+        <circle cx="276" cy="60" r="3" fill="#F3D998"/>
+        <text x="276" y="124" fill="url(#ny-foil)" stroke="#8F6A22" stroke-width=".6">7</text>
+        <text class="ny-art__shine" x="276" y="124" fill="url(#ny-shine)">7</text>
+      </g>
+    </g>
+    <g fill="#FFF1C9">
+      <path class="ny-art__spark ny-art__spark--1" d="M12 64l1.6 6.4 6.4 1.6 -6.4 1.6 -1.6 6.4 -1.6 -6.4 -6.4 -1.6 6.4 -1.6z"/>
+      <path class="ny-art__spark ny-art__spark--2" d="M84 52l1.2 4.8 4.8 1.2 -4.8 1.2 -1.2 4.8 -1.2 -4.8 -4.8 -1.2 4.8 -1.2z"/>
+      <path class="ny-art__spark ny-art__spark--3" d="M160 124l1.6 6.4 6.4 1.6 -6.4 1.6 -1.6 6.4 -1.6 -6.4 -6.4 -1.6 6.4 -1.6z"/>
+      <path class="ny-art__spark ny-art__spark--1" d="M240 39l1.4 5.6 5.6 1.4 -5.6 1.4 -1.4 5.6 -1.4 -5.6 -5.6 -1.4 5.6 -1.4z"/>
+      <path class="ny-art__spark ny-art__spark--2" d="M306 75l1.8 7.2 7.2 1.8 -7.2 1.8 -1.8 7.2 -1.8 -7.2 -7.2 -1.8 7.2 -1.8z"/>
+      <path class="ny-art__spark ny-art__spark--3" d="M80 129l1.0 4.0 4.0 1.0 -4.0 1.0 -1.0 4.0 -1.0 -4.0 -4.0 -1.0 4.0 -1.0z"/>
+      <path class="ny-art__spark ny-art__spark--1" d="M236 123l1.0 4.0 4.0 1.0 -4.0 1.0 -1.0 4.0 -1.0 -4.0 -4.0 -1.0 4.0 -1.0z"/>
     </g>
   </svg>
 </div>
