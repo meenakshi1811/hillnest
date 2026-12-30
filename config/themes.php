@@ -16,7 +16,7 @@ return [
     |
     */
 
-    'active' => env('SITE_THEME', 'christmas'),
+    'active' => env('SITE_THEME', 'newyear'),
 
     /*
     |--------------------------------------------------------------------------
@@ -42,7 +42,7 @@ return [
     | Optional Blade partials in resources/views/themes/<key>/ are picked up
     | automatically: promo-art.blade.php (artwork inside the offer banner).
     |
-    | To add a theme (Diwali, New Year…): add an entry here, a stylesheet in
+    | To add a theme (Diwali, Holi…): add an entry here, a stylesheet in
     | public/css/themes/, and optionally a script and partials.
     |
     */
@@ -51,6 +51,28 @@ return [
 
         'default' => [
             'label' => 'HillNest Original',
+        ],
+
+        'newyear' => [
+            'label' => 'New Year',
+            'stylesheet' => 'css/themes/newyear.css',
+            'script' => 'js/themes/newyear.js',
+            'hide_home_hero' => true,
+            'promo' => [
+                'coupon_code' => env('THEME_PROMO_COUPON', 'NEWYEAR2027'),
+                'eyebrow' => 'The HillNest New Year Offer',
+                'headline' => 'Begin 2027 with Pure A2 Bilona Ghee',
+                'text' => 'A golden start, straight from the Himalayas. Pure A2 bilona ghee, hand-churned in Upper Shimla, for healthier plates and happier tables all year long.',
+                'cta_label' => 'Shop the New Year Offer',
+                'ticker' => [
+                    '🎆 Happy New Year 2027 from the hills of Upper Shimla',
+                    '{coupon}',
+                    '{shipping}',
+                    '✨ Start the year with pure, small-batch A2 bilona ghee',
+                    '🎁 Gift a jar of Himalayan goodness this New Year',
+                ],
+                'ticker_coupon' => '🎉 Extra {value} off with code {code}',
+            ],
         ],
 
         'christmas' => [

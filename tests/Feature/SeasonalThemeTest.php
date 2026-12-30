@@ -83,6 +83,54 @@ class SeasonalThemeTest extends TestCase
             ->assertDontSee('id="theme-offer"', false);
     }
 
+    public function test_new_year_is_the_configured_theme_and_shows_its_offer(): void
+    {
+        // The fallback in config/themes.php, whatever SITE_THEME says on this machine.
+        $this->assertStringContainsString("env('SITE_THEME', 'newyear')", file_get_contents(config_path('themes.php')));
+
+        $this->useTheme('newyear');
+        $this->travelTo('2027-01-01 10:00:00');
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('data-theme="newyear"', false)
+            ->assertSee('css/themes/newyear.css', false)
+            ->assertSee('js/themes/newyear.js', false)
+            ->assertSee('class="ny-art"', false)
+            ->assertSee('Begin 2027 with Pure A2 Bilona Ghee')
+            ->assertSee('data-copy-coupon="NEWYEAR2027"', false)
+            ->assertSee('Extra 15% off with code NEWYEAR2027')
+            ->assertSee('valid till 15 Jan 2027')
+            ->assertDontSee('<section class="hero">', false)
+            ->assertDontSee('Christmas')
+            ->assertDontSee('XMAS2026');
+
+        // After the last day the offer goes and the hero comes back.
+        $this->travelTo('2027-01-16 10:00:00');
+        $this->useTheme('newyear');
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertDontSee('NEWYEAR2027')
+            ->assertSee('<section class="hero">', false);
+    }
+
+    public function test_new_year_coupon_gives_15_percent_until_it_expires(): void
+    {
+        $this->travelTo('2027-01-15 12:00:00');
+        $this->postJson(route('cart.add', $this->product()), ['quantity' => 2])->assertOk();
+
+        $this->postJson(route('checkout.coupon.apply'), ['coupon_code' => 'newyear2027'])
+            ->assertOk()
+            ->assertJsonPath('coupon.code', 'NEWYEAR2027')
+            ->assertJsonPath('summary.discount', 300);
+
+        $this->travelTo('2027-01-16 10:00:00');
+        $this->postJson(route('checkout.coupon.apply'), ['coupon_code' => 'NEWYEAR2027'])
+            ->assertStatus(422)
+            ->assertJsonValidationErrors(['coupon_code' => 'This coupon has expired.']);
+    }
+
     public function test_default_theme_restores_the_original_ui(): void
     {
         $this->useTheme('default');

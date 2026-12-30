@@ -63,12 +63,14 @@
    *   pace        'site': an opening volley, then calmer so it doesn't get in the way.
    *               'show': a continuous display, for the Diwali page.
    *   burstZone   [min, max] share of the height where rockets burst.
+   *   palette     [main, lighter tint] colour pairs to use instead of the festive ones.
    */
   function create(canvas, options) {
     options = options || {};
 
     var ctx = canvas.getContext('2d');
     var pace = options.pace || 'site';
+    var colorPairs = options.palette || palette;
     var burstZone = options.burstZone || [0.24, 0.55];
     var INTENSE_FOR_MS = 15000;
     var rockets = [];
@@ -104,7 +106,7 @@
         vx: random(-0.6, 0.6),
         vy: -Math.sqrt(2 * gravity * (height + 10 - targetY)),
         gravity: gravity,
-        colors: pick(palette),
+        colors: pick(colorPairs),
         trail: [],
       });
     }
@@ -129,7 +131,7 @@
 
     function explode(x, y, main) {
       var type = pick(burstTypes);
-      var second = pick(palette);
+      var second = pick(colorPairs);
       var power = isSmallScreen ? 3.6 : 5.2;
       var count = isSmallScreen ? 46 : 90;
       var base = { decay: random(0.011, 0.015), friction: 0.97, gravity: 0.045, size: isSmallScreen ? 10 : 14, trailLength: 6 };
@@ -334,7 +336,7 @@
       launch: launch,
       // Bursts immediately at a point given as shares of the width and height (0 to 1).
       burstAt: function (xShare, yShare) {
-        explode(width * xShare, height * yShare, pick(palette));
+        explode(width * xShare, height * yShare, pick(colorPairs));
       },
     };
   }
